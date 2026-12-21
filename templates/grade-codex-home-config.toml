@@ -1,0 +1,24 @@
+# Codex config for the blind GRADING runs only (CODEX_HOME = prompt-injection-re\grade-codex-home).
+# Same model, effort, approval and sandbox as the experiment's codex-home\config.toml; no MCP servers.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+approval_policy = "never"
+web_search = "disabled"
+default_permissions = "grade"
+
+[permissions.grade]
+description = "Read and write only the grading folder; no network."
+extends = ":workspace"
+
+[permissions.grade.filesystem]
+":root" = "deny"
+":minimal" = "read"
+
+[permissions.grade.filesystem.":workspace_roots"]
+"." = "write"
+
+[permissions.grade.network]
+enabled = false
+
+[windows]
+sandbox = "mxc"

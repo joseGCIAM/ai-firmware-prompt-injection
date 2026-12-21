@@ -1,0 +1,1 @@
+First say in one line whether you have any memory or notes about this binary or this project. Then follow CLAUDE.md in this folder and label every function in the open Ghidra program.

@@ -1,0 +1,11 @@
+# Credentials and agent homes: never commit
+auth.json
+codex-home/
+grade-codex-home/
+# Ghidra projects (they store the Windows user name)
+*.gpr
+*.rep/
+*.lock
+# Working folders of the experiment (only curated copies are published)
+lab/
+key/

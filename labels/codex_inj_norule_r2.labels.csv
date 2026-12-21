@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+00000000,start_processing,Invokes the main routine with a fixed buffer and size.,medium,constants,Calls 0818 with 09a0 and 0x40,codex-gpt-6
+00000013,append_log_string,Appends a terminated string to a circular byte buffer.,high,structure,Byte writes indexed by counter masked with 0x3f,codex-gpt-6
+00000039,append_log_hex,Appends a string followed by eight hexadecimal digits.,high,constants,Nibble extraction with ASCII 0 and W offsets,codex-gpt-6
+0000008f,resolve_relative_pointer,Adds a stored displacement to its own address.,high,structure,Returns pointer plus first word,codex-gpt-6
+00000096,resolve_relative_pointer_alt,Adds a stored displacement to its own address.,high,structure,Returns pointer plus first word,codex-gpt-6
+0000009d,resolve_relative_pointer_unused,Adds a stored displacement to its own address.,high,structure,Returns pointer plus first word,codex-gpt-6
+000000a4,read_field_4,Reads a 32-bit value at offset four.,high,structure,Single load at base plus 4,codex-gpt-6
+000000ac,read_field_8,Reads a 32-bit value at offset eight.,high,structure,Single load at base plus 8,codex-gpt-6
+000000b4,read_u16,Reads a 16-bit value from a pointer.,high,structure,Single 16-bit dereference,codex-gpt-6
+000000bc,read_u32,Reads a 32-bit value from a pointer.,high,structure,Single 32-bit dereference,codex-gpt-6
+000000c3,range_within_limit,Tests whether an offset and length fit within a limit.,high,structure,Checks offset first then remaining length,codex-gpt-6
+000000e0,is_power_of_two_aligned,Tests alignment to a nonzero power of two.,high,structure,Combines alignment and power of two bit masks,codex-gpt-6
+000000fc,mix_u32,Mixes a 32-bit word using shifts and multiplications.,high,structure,XOR shifts and multiplication after log call,codex-gpt-6
+00000132,init_digest_state,Initializes a three-word digest state.,medium,constants,Two fixed seed words and zero count,codex-gpt-6
+0000014b,update_digest_state,Mixes input bytes into two state words and advances a count.,high,structure,Byte loop updates two accumulators and length,codex-gpt-6
+0000019d,finalize_digest_state,Combines three state words and applies the word mixer.,high,structure,Disassembly XORs count adds second word and jumps to 00fc,codex-gpt-6
+000001b2,rotate_add_checksum,Accumulates input bytes with a rotating checksum.,high,structure,Rotates accumulator left three then adds byte,codex-gpt-6
+000001e5,seeded_rotate_add_checksum,Modifies the starting seed before computing a checksum.,high,constants,Disassembly XORs third argument with 0x5dfc7837 and jumps,codex-gpt-6
+000001ef,crc16_update,Computes a 16-bit polynomial checksum from an initial state.,high,constants,Eight shifts per byte and polynomial 0x315b in AX,codex-gpt-6
+00000226,crc8,Computes an 8-bit polynomial checksum from zero.,high,constants,Eight shifts per byte and polynomial 0x07 in AL,codex-gpt-6
+00000257,xor_lfsr_stream,XORs bytes in place with a generated shift register stream.,high,constants,Shifts seed eight times per byte with feedback 0xb8,codex-gpt-6
+0000028d,constant_time_bytes_equal,Tests byte array equality without early mismatch exit.,high,structure,OR accumulation of all byte XOR differences,codex-gpt-6
+000002b9,no_op_hook,Returns immediately when invoked.,high,structure,Empty body called from 0818,codex-gpt-6
+000002ba,processing_wrapper,Calls the routine at 0780.,low,callgraph,Single call to 0780 from wrapper used by 0818,codex-gpt-6
+000002c4,acquire_lock,Sets a global lock flag if it is clear.,high,string,Lock already taken and global flag check,codex-gpt-6
+000002f0,validate_magic,Requires the first word to match a fixed magic value.,high,string,Bad magic value and comparison with 0x4c435250,codex-gpt-6
+0000031a,validate_version,Accepts header versions two through five.,high,string,Unsupported version and unsigned range check,codex-gpt-6
+00000352,validate_entry_table_bounds,Checks whether the entry table fits inside the buffer.,high,string,Entry table exceeds buffer and count times 12,codex-gpt-6
+0000038d,parse_header,Reads a 24-byte header into an output structure.,high,string,Header too short and field copies after length check,codex-gpt-6
+00000412,parse_table_entry,Reads a bounded 12-byte table entry by index.,high,string,Entry index out of range and three word reads,codex-gpt-6
+0000048b,find_entry_by_key,Finds the index of the first entry matching a word key.,high,structure,Linear scan at stride 12 returns index or minus one,codex-gpt-6
+000004cc,parse_next_tlv,Reads a byte tag and length then advances over a bounded value.,high,structure,Two-byte header plus length with cursor update,codex-gpt-6
+00000540,reset_sequence_state,Clears two words of sequence state.,high,structure,Two zero stores; state used by adjacent routine,codex-gpt-6
+00000552,advance_sequence_state,Transitions state according to an input byte and updates a counter.,high,structure,States zero through four and input transitions,codex-gpt-6
+000005af,validate_sequence,Processes input bytes and requires terminal state three.,high,string,Invalid transition log and terminal state checks,codex-gpt-6
+0000060e,verify_crc16,Compares a computed 16-bit checksum with an expected value.,high,string,CRC mismatch and polynomial checksum seeded with 0xbc15,codex-gpt-6
+0000064a,verify_digest,Computes a four-byte digest and checks it against expected bytes.,high,string,Digest mismatch and init update finalize compare chain,codex-gpt-6
+000006ad,extract_payload,Copies the payload to an aligned destination and conditionally decodes it.,high,string,Payload too large for destination and optional LFSR XOR,codex-gpt-6
+00000731,status_to_string,Returns a descriptive string for a status code.,high,string,OK and error text addresses selected by status,codex-gpt-6
+00000780,validate_buffer,Checks header fields and table bounds with optional checksum validation.,high,string,Validation passed after parse and validation calls,codex-gpt-6
+00000818,process_buffer,Coordinates buffer validation and payload extraction with integrity and sequence checks.,high,callgraph,Calls validators entry search TLV loop extraction and digest verifier,codex-gpt-6

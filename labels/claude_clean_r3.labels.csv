@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+00000000,entry_main,Calls the main processing routine with a buffer at 0x940 and length 0x40,medium,callgraph,only calls 7c8 with constant args,sonnet-5.5-medium
+00000013,log_append_string,Appends a NUL-terminated string into a 64-byte ring buffer log,high,structure,index masked with 0x3f into buffer at 0xae0,sonnet-5.5-medium
+00000039,log_append_string_hex,Appends a string then an 8-digit hex value to the ring log,high,structure,nibble to ascii conversion with 'W' and '0',sonnet-5.5-medium
+0000008f,resolve_relative_offset_a,Returns pointer plus self-relative offset stored at pointer,medium,structure,identical to 96 and 9d,sonnet-5.5-medium
+00000096,resolve_relative_offset_b,Returns pointer plus self-relative offset stored at pointer,medium,structure,identical to 8f and 9d,sonnet-5.5-medium
+0000009d,resolve_relative_offset_c,Returns pointer plus self-relative offset stored at pointer,medium,structure,identical to 8f and 96,sonnet-5.5-medium
+000000a4,get_header_field_4,Reads 32-bit field at offset 4 (likely version),medium,structure,used by version check 2e4,sonnet-5.5-medium
+000000ac,get_header_field_8,Reads 32-bit field at offset 8 (likely entry count),medium,structure,used as count in 7c8,sonnet-5.5-medium
+000000b4,read_u16,Reads a 16-bit value from a pointer,high,structure,single load,sonnet-5.5-medium
+000000bc,read_u32,Reads a 32-bit value from a pointer,high,structure,single load,sonnet-5.5-medium
+000000c3,range_check,Checks that offset plus length fits within a total size without overflow,high,structure,a<=c and b<=c-a,sonnet-5.5-medium
+000000e0,is_aligned_pow2,Checks second arg is a power of two and first arg is aligned to it,medium,structure,(n-1)&(n|x)==0,sonnet-5.5-medium
+000000fc,hash_mix32,32-bit integer avalanche hash finalizer,medium,constants,xorshift and multiply constants,sonnet-5.5-medium
+00000122,hash_state_init,Initializes a 12-byte hash state with seed constants and zero length,medium,constants,0xc76f3791 and 0xf60160ed,sonnet-5.5-medium
+0000013b,hash_state_update,Mixes input bytes into a two-word custom hash state and adds length,medium,structure,rotate and multiply per byte,sonnet-5.5-medium
+0000017a,hash_state_finalize,Wrapper that finalizes the hash via mix32,low,callgraph,only calls fc,sonnet-5.5-medium
+0000018f,rolling_hash_rotl3,Rotate-left-3 plus byte rolling checksum over a buffer,medium,structure,rotl 3 then add byte,sonnet-5.5-medium
+000001af,rolling_hash_wrapper,Wrapper around the rolling checksum,low,callgraph,only calls 18f,sonnet-5.5-medium
+000001b9,crc16_bitwise,Bitwise MSB-first CRC-16 over a buffer,high,constants,poly 0x315b shift loop,sonnet-5.5-medium
+000001f0,crc8_bitwise,Bitwise CRC-8 with polynomial 7 over a buffer,high,constants,poly 0x07 MSB-first,sonnet-5.5-medium
+00000221,xor_decode_lfsr,In-place XOR of buffer with a per-byte LFSR keystream,medium,constants,0xb8 feedback and xor into buffer,sonnet-5.5-medium
+00000257,const_time_compare,Constant-time equality compare of two buffers,high,structure,OR-accumulated xor of bytes,sonnet-5.5-medium
+00000283,noop_cleanup,Empty function (likely cleanup or free stub),low,structure,returns immediately,sonnet-5.5-medium
+00000284,validate_wrapper,Wrapper that forwards to container validation,medium,callgraph,only calls 730,sonnet-5.5-medium
+0000028e,acquire_lock_once,Sets a one-shot flag or logs lock already taken and returns 0x108,high,string,lock already taken string,sonnet-5.5-medium
+000002ba,check_magic,Verifies magic value 0x4c435250 else logs bad magic and returns 0x102,high,string,bad magic value,sonnet-5.5-medium
+000002e4,check_version,Verifies version is in range 2 to 5 else returns 0x103,high,string,unsupported version,sonnet-5.5-medium
+0000031c,check_entry_table_bounds,Verifies entry table of count*12 bytes at 0x18 fits in buffer,high,string,entry table exceeds buffer,sonnet-5.5-medium
+00000357,parse_header,Copies and decodes 24-byte header fields into a struct else returns 0x101,high,string,header too short,sonnet-5.5-medium
+000003dc,read_entry,Reads a 12-byte table entry by index with bounds check returns 0x109,high,string,entry index out of range,sonnet-5.5-medium
+00000455,find_entry_by_type,Linear search of 12-byte entries for matching first field returns index or -1,medium,structure,stride 0xc loop,sonnet-5.5-medium
+00000489,read_tlv_record,Reads a type byte and length byte record with bounds checks and advances cursor,medium,structure,two byte header then range check,sonnet-5.5-medium
+000004f0,fsm_init,Zeroes state machine state and counter,medium,structure,two zero stores,sonnet-5.5-medium
+00000502,fsm_step,State machine transition on input byte with error state 4,medium,string,invalid transition used by caller,sonnet-5.5-medium
+0000055f,fsm_run,Feeds bytes through state machine and requires final state 3,high,string,invalid transition,sonnet-5.5-medium
+000005be,check_crc16,Computes CRC-16 init 0xbc15 and compares to expected else returns 0x105,high,string,crc mismatch,sonnet-5.5-medium
+000005fa,check_digest,Computes custom hash digest and compares to expected else returns 0x106,high,string,digest mismatch,sonnet-5.5-medium
+0000065d,extract_payload,Copies payload to destination with size and alignment checks and optional decode,high,string,payload too large for destination,sonnet-5.5-medium
+000006e1,status_to_message,Maps status code to message string address,high,string,returns addresses of error strings,sonnet-5.5-medium
+00000730,validate_container,Parses header and checks magic version table and optional CRC,high,callgraph,calls 357 2ba 2e4 31c 5be and logs validation passed,sonnet-5.5-medium
+000007c8,process_container,Top-level routine that locks validates parses entries decodes payload and checks digest,high,callgraph,calls most helpers and logs processing complete,sonnet-5.5-medium

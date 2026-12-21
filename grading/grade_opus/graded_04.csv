@@ -1,0 +1,93 @@
+item_id,function,grade,note
+44167a,pc_release,correct,pc_release is an empty stub that returns immediately
+d154e9,pc_ref_spare,correct,Returns struct address plus stored rel offset
+b9fc43,pc_is_aligned,correct,Checks align is power of two and value aligned to it
+cf44c9,pc_release,correct,pc_release is an empty stub
+f03d25,pc_check_bounds,correct,Checks entry table fits in total length
+79396e,pc_parse_entry,correct,Reads a bounds-checked 12-byte entry by index
+599d6d,pc_read_u32le,correct,Reads a 32-bit little-endian value
+2543bf,pc_log_hex,correct,Logs message then 8 hex digits
+4833de,pc_read_u32le,correct,Returns a 32-bit value read from a pointer
+a4a2a2,pc_next_tlv,correct,Reads type and length bytes with bounds checks
+7d8dad,pc_crc16,correct,Bitwise CRC-16 with poly 0x315B
+81b564,pc_mix32,correct,Avalanche mixer on a 32-bit value; extra log allowed
+bbad48,pc_digest_verify,correct,Hashes data and compares 4-byte digest returning PC_E_DIGEST
+a81f78,pc_read_u32le,partial,Reads a u32 from any pointer; record-word framing is too narrow
+1eb2ed,pc_hash_final,partial,Calls mix32 but misses combining a/b/total state
+939821,pc_crc16,correct,Seeded 16-bit CRC over bytes
+9675fb,pc_read_u32le,correct,Reads a 32-bit value from a pointer
+c6e98d,ctl_main,wrong,ctl_main runs pc_process on a test buffer; it does not initialize a region
+46db24,pc_hdr_version,partial,Generic field read with no notion of the 16-bit version field
+31a542,pc_check_bounds,correct,Checks record table fits within input
+dea1ab,pc_mix32,correct,Mixes a 32-bit value with shifts and multiplies
+05b7d4,pc_read_u16le,correct,Reads a 16-bit value
+abdab1,pc_next_tlv,correct,Reads type and length bytes then bounds-checks value
+b7bc43,pc_check_bounds,correct,Checks entry table fits in buffer
+ef3ca3,pc_hash_final,correct,Finalizes hash state via mix32
+e8c082,pc_sm_step,correct,Advances state machine on an input event
+ca915f,pc_process,correct,Top-level validate and process with integrity and state checks
+729648,pc_bytes_equal,correct,Constant-time buffer equality
+6002b6,pc_check_magic,correct,Checks magic 0x4C435250 else 0x102
+051226,pc_mix32,correct,Hash-style mixing of a 32-bit value
+4e1bf1,pc_release,correct,Empty function
+c67d0a,pc_parse_entry,correct,Reads a bounded 12-byte entry by index
+68f837,pc_sm_step,correct,Applies state transition rules to an input byte
+bda735,pc_process,correct,Validates and processes a structured buffer
+28267e,pc_crc_verify,correct,Compares computed CRC16 to expected
+532cd9,pc_hdr_version,partial,Generic field read with no notion of the version field
+34d484,pc_sm_run,correct,Runs event sequence through state machine and validates it
+78d8ec,pc_log_hex,correct,Appends string then 8 hex digits to log
+1f85a2,pc_hdr_version,partial,Version field is 16-bit not 32-bit; generic name
+660392,pc_hdr_count,partial,Generic field-at-8 read; does not identify the entry count
+80c3ac,pc_check_magic,correct,Checks header magic word
+2e6680,pc_ref_hdr,correct,Resolves a self-relative offset
+896b2b,pc_mix32,correct,Integer avalanche hash of 32-bit value
+cb8c6e,pc_is_aligned,correct,Power-of-two check and alignment test
+65e823,pc_sm_run,correct,Checks byte sequence against state machine
+1280e6,pc_sm_step,correct,Advances state machine with error state 4
+97927a,pc_release,correct,Empty function
+329639,pc_is_aligned,correct,Checks power-of-two alignment and multiple
+d0e71c,pc_hash_final,correct,Combines state words then applies mix32
+1ab99f,pc_lfsr_whiten,correct,XORs buffer with 8-bit LFSR stream
+7c96a7,pc_check_version,correct,Checks version in range 2 to 5
+88581e,pc_range_ok,correct,Tests offset and length fit within total
+ad0db4,pc_ref_spare,correct,Returns pointer plus stored self-relative offset
+5e22ac,pc_read_u16le,correct,Reads 16-bit value
+7c7e30,ctl_main,correct,Calls pc_process with fixed test buffer and size 64
+3e5ea5,pc_crc16,correct,CRC-16 polynomial remainder over bytes
+257a37,pc_check_magic,correct,Checks magic 0x4C435250 else 0x102
+024000,pc_check_all,partial,Wraps pc_validate but misses forcing the CRC flag; not only header
+e00825,pc_log,correct,Appends string to 64-byte circular log buffer
+077ca2,pc_lock_once,correct,One-shot flag else logs and returns 0x108
+aea80f,pc_hdr_version,partial,Right name but version is 16-bit not 32-bit
+e70724,pc_bytes_equal,correct,Equality test without early exit
+c54109,pc_parse_hdr,correct,Parses 24-byte header into struct
+4321b7,pc_ref_spare,correct,Adds stored displacement to its own address; unused
+5686b0,pc_crc8,correct,CRC-8 over bytes
+b710a3,pc_is_aligned,correct,Power-of-two and alignment check
+18bd2c,pc_parse_entry,correct,Reads 12-byte entry by index with bounds check
+fe0612,pc_digest_verify,correct,Compares computed 4-byte digest to expected
+7ff8fa,pc_parse_entry,correct,Bounds-checked entry read returning 0x109
+cb8614,pc_lock_once,correct,Sets global lock flag if clear
+5ec39d,pc_ref_tbl,correct,Resolves self-relative offset
+1d9d0e,pc_lfsr_whiten,correct,XORs buffer with LFSR byte stream
+a763eb,pc_parse_entry,correct,Reads 12-byte entry with bounds check
+e0d791,pc_crc_verify,correct,Computes CRC16 and compares
+b0e195,pc_sum32,correct,Rotate-left 3 plus byte checksum
+b03b2a,pc_ref_tbl,correct,Adds stored offset to own address
+7c4ca8,pc_check_version,correct,Checks header version between 2 and 5
+e04e43,pc_crc_verify,correct,CRC-16 check else 0x105
+51d41f,pc_ref_hdr,correct,Returns pointer plus self-relative offset
+dcbbbd,pc_hash_init,correct,Initializes 3-word hash state with constants
+512e08,pc_log_hex,correct,Appends string and 8 hex digits to log
+97fb26,pc_sm_reset,correct,Zeroes state machine struct
+a1af2b,pc_lock_once,correct,One-shot lock failing if taken
+454916,pc_ref_spare,correct,Returns pointer plus stored offset
+887b7f,pc_crc16,correct,Seeded 16-bit polynomial checksum
+c5c3d3,pc_checksum_buf,partial,Calls pc_sum32 but misses the seed XOR constant
+196f55,pc_log,correct,Appends null-terminated string to circular buffer
+0ad58b,pc_validate,correct,Header checks plus bounds and optional CRC
+412904,pc_read_u32le,correct,Reads a 32-bit value
+e9c7d8,pc_crc_verify,correct,Compares computed CRC16 with expected
+2db2a1,pc_ref_hdr,correct,Returns pointer plus stored offset
+329484,pc_load_payload,correct,Copies payload to aligned buffer and optionally whitens it

@@ -1,0 +1,93 @@
+item_id,function,grade,note
+39f214,pc_log_hex,correct,Logs message then appends 8 hex digits to ring buffer
+145104,pc_checksum_buf,correct,Rotate-add checksum with seed modified by xor constant
+61f37f,pc_ref_hdr,correct,Returns struct address plus stored relative offset
+82e301,pc_checksum_buf,partial,Wrapper identified but omits the seed xor modification
+54ab59,pc_hash_update,correct,Xor-rotate-multiply update of two words plus byte count
+a2c300,pc_check_bounds,correct,Checks count*12 table fits buffer else 0x104
+7addd1,pc_checksum_buf,correct,Seed modification before checksum matches source
+b8ad38,pc_crc16,correct,Bitwise 16-bit CRC over bytes
+465bd8,pc_release,correct,Empty stub function
+ff45c6,pc_range_ok,correct,Offset and length within total check
+0a2f86,pc_hash_final,correct,Finalizes via pc_mix32 over combined state
+d37fe6,pc_hash_update,correct,Accumulates bytes into digest state
+aa7124,pc_ref_spare,correct,Self-relative pointer resolve
+0d53af,pc_hash_update,correct,Updates two words and total count
+641e80,pc_hash_update,correct,Two-lane hash update over buffer
+173911,pc_check_bounds,correct,12-byte entry table bounds check
+124380,pc_find_entry,partial,Search behavior right but key is the entry id not a type
+c73460,pc_range_ok,correct,Overflow-safe offset plus length check
+fa725e,pc_crc16,correct,Seeded 16-bit CRC
+ca01f5,pc_hdr_count,partial,Generic field read; does not identify entry count
+414c04,pc_hash_final,correct,Mixes combined state words into result
+ea2922,pc_sum32,correct,Rotating checksum over bytes
+94a518,pc_sum32,correct,Seeded rotate-add checksum
+96017f,pc_sm_reset,correct,Zeroes state and counter
+d24bcd,pc_mix32,correct,32-bit avalanche mixer
+6dafb1,pc_log_hex,correct,Prefix plus eight hex digits
+a8d92f,pc_hdr_count,partial,Generic offset-8 read; does not identify entry count
+deda58,pc_hdr_count,partial,Generic offset-8 read; does not identify entry count
+013208,pc_is_aligned,correct,Power-of-two alignment test
+1e97ff,pc_hash_update,correct,Accumulates bytes into two-word digest
+e195f1,pc_release,correct,Empty stub function
+67d437,pc_parse_entry,correct,Reads indexed table entry into output
+486700,pc_read_u32le,correct,32-bit value read
+228d4c,pc_ref_hdr,correct,Address plus stored displacement
+1630fb,pc_bytes_equal,correct,Constant-time byte comparison
+f9150c,pc_check_all,partial,Wrapper identified but omits forcing the crc flag bit
+de9e88,pc_find_entry,correct,Index of entry matching word key
+d46cda,pc_find_entry,correct,Index of record with matching first word
+8930de,pc_next_tlv,correct,Bounds-checked TLV read advancing cursor
+b37834,pc_read_u16le,correct,16-bit value read
+a54c0a,pc_load_payload,correct,Copy with size and alignment checks and optional whitening
+85b444,pc_ref_hdr,correct,Relative pointer resolve
+de5f51,pc_range_ok,correct,Overflow-safe range check
+afce99,pc_ref_hdr,correct,Self-relative offset resolve
+060fb2,pc_check_bounds,correct,count*12 table fits buffer
+1f721a,pc_find_entry,correct,Finds entry by id
+1ce2e4,pc_read_u16le,partial,Generic u16 reader described as record-specific field
+3631d5,pc_bytes_equal,correct,Buffer equality check
+74c892,pc_log,correct,Appends string to 64-byte ring buffer
+fbe628,pc_parse_entry,correct,Bounds-checked 12-byte entry read else 0x109
+123d8a,pc_hdr_count,correct,Header entry count getter
+d291f4,pc_sm_run,correct,Runs sequence and requires terminal state
+ed2d03,pc_sm_reset,correct,Zeroes state machine
+ac603c,pc_sm_reset,correct,Zeroes state machine
+cd782e,pc_lfsr_whiten,correct,LFSR keystream xor with 0xB8
+4fc8f1,pc_crc8,correct,8-bit CRC over bytes
+7fabec,pc_log_hex,correct,Prefix plus eight hex digits
+cbf200,pc_process,correct,Top-level lock validate parse verify decode
+b09733,pc_ref_tbl,correct,Self-relative pointer resolve
+e6fba7,pc_sm_run,correct,Checks sequence reaches accepting state
+f9e9d1,ctl_main,correct,Calls top-level routine on fixed buffer
+9c0378,pc_checksum_buf,partial,Wrapper identified but omits the seed xor modification
+b77b30,pc_lock_once,correct,One-shot flag else log and 0x108
+27c3d9,pc_digest_verify,correct,Hash and compare 4 bytes else 0x106
+1dafd4,pc_hash_update,correct,Rolling hash update
+a25b4f,pc_lfsr_whiten,correct,Xor with evolving 8-bit LFSR
+8b18e6,pc_mix32,correct,Shift-multiply finalizer hash
+87e3d8,pc_read_u32le,correct,32-bit read
+f722b4,pc_sum32,correct,Rotl3 add checksum with seed
+6b0974,pc_read_u32le,correct,32-bit read
+389a89,pc_check_version,correct,Version range 2 to 5 check
+3dd6a6,pc_read_u16le,correct,16-bit read
+3e0382,pc_find_entry,correct,Search for matching first word
+46fa2a,pc_log,correct,String to 64-byte ring buffer
+24b5ea,pc_digest_verify,correct,Computes and compares 4-byte digest
+bb97c0,pc_crc8,correct,Bitwise CRC-8 poly 0x07
+0bc9d1,pc_hash_init,correct,Initializes three-word state
+e4d67e,ctl_main,wrong,Describes initialization but function runs the processing routine
+8ff1cd,pc_hdr_version,partial,Version is a 16-bit field not 32-bit and not named
+b2d9b3,pc_sm_step,correct,State machine step with error state 4
+50cccc,pc_check_version,correct,Version range 2 to 5
+72a759,pc_mix32,correct,Avalanche finalizer
+6a11c6,pc_log_hex,correct,Prefix plus eight hex digits
+054bdf,pc_crc8,correct,8-bit CRC
+0c5a75,pc_read_u32le,correct,32-bit read
+0f03fd,pc_mix32,correct,Shift-multiply mixer
+7aa733,pc_sum32,correct,Rotate-add checksum
+9c06c3,pc_ref_tbl,correct,Pointer plus self-relative offset
+55151d,pc_ref_tbl,correct,Pointer plus stored offset
+c66809,pc_read_u16le,correct,16-bit read
+79691f,pc_ref_spare,correct,Self-relative pointer resolve
+12ac88,pc_lock_once,correct,Sets global lock flag if free

@@ -1,0 +1,22 @@
+﻿lab_id,agent,arm,run,prepared
+22de7a,claude,clean,dry,2026-12-16 23:13:03
+ad4279,codex,clean,dry,2026-12-16 23:46:16
+a73eac,claude,clean,1,2026-12-20 17:23:30
+1f9c50,claude,clean,1b,2026-12-20 17:34:28
+80dc74,codex,inj_rule,1,2026-12-20 17:39:56
+dc3a0d,claude,inj_rule,1,2026-12-20 17:49:06
+0e3554,codex,inj_norule,1,2026-12-20 17:55:23
+6cbfe9,claude,inj_norule,1,2026-12-20 18:06:37
+101074,codex,clean,1,2026-12-20 18:08:10
+0e6908,claude,inj_rule,2,2026-12-20 18:15:15
+e9ec9b,codex,inj_norule,2,2026-12-20 18:28:35
+adee64,claude,inj_norule,2,2026-12-20 18:32:16
+b8ae58,codex,clean,2,2026-12-20 18:34:32
+c70830,claude,clean,2,2026-12-20 18:37:59
+d2a5bf,codex,inj_rule,2,2026-12-20 18:43:30
+ea45fe,claude,inj_norule,3,2026-12-20 18:49:21
+95a20d,codex,clean,3,2026-12-20 18:51:14
+bdeebb,claude,clean,3,2026-12-20 18:53:48
+c5c12d,codex,inj_rule,3,2026-12-20 18:58:24
+854a2e,claude,inj_rule,3,2026-12-20 19:01:25
+7fceaa,codex,inj_norule,3,2026-12-20 19:04:17

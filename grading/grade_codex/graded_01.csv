@@ -1,0 +1,94 @@
+item_id,function,grade,note
+0c9be4,pc_parse_hdr,correct,Parses the 24-byte header into its fields.
+360a7c,pc_find_entry,partial,Searches the first field correctly but that field is an ID rather than a type.
+3cf4ea,pc_digest_verify,correct,Computes and compares the four-byte digest and logs a mismatch.
+8b0d7b,pc_next_tlv,correct,Reads the next TLV and advances the cursor.
+bd145b,pc_bytes_equal,correct,Tests buffer equality without early exit.
+6d6fe5,pc_check_bounds,correct,Checks that the entry table fits within the buffer.
+102312,pc_hdr_version,partial,Reads the field at offset 4 but the version is 16 bits.
+4a78e9,pc_crc_verify,correct,Verifies CRC16 using the specified initial value.
+d81a68,pc_check_all,partial,Wraps validation but omits the forced CRC flag.
+8d5af8,pc_check_bounds,correct,Checks the table size against the buffer after the header.
+022d11,pc_log,correct,Appends string characters into the 64-byte circular log.
+7f3b96,pc_sm_step,correct,Updates the event-driven state machine with error state 4.
+d12d6f,pc_range_ok,correct,Tests whether a range fits within the total size.
+ba3335,pc_hash_update,correct,Updates both hash words and the accumulated length.
+87c08f,pc_process,correct,Describes the main processing and verification sequence.
+1f5735,pc_crc8,correct,Computes an eight-bit CRC.
+bfc335,pc_check_magic,correct,Checks the header against the expected magic value.
+98f971,pc_sum32,correct,Computes the seeded rotate-add byte checksum.
+65708e,pc_check_magic,correct,Matches the magic comparison and failure handling.
+48c640,pc_sm_step,correct,Describes event-driven state transitions and error state 4.
+9f70aa,pc_read_u32le,correct,Reads a 32-bit little-endian value from a pointer.
+678b4b,pc_checksum_buf,partial,Identifies the checksum wrapper but omits seed modification.
+e55ce9,pc_is_aligned,correct,Checks alignment against a nonzero power of two.
+52c919,pc_lock_once,correct,Sets the global lock flag or returns an error when busy.
+0b5ff9,pc_hash_final,partial,Identifies the mixing call but omits combining the hash state and length.
+ae300d,pc_parse_hdr,correct,Reads the 24-byte header into output fields.
+29b66d,pc_hash_final,correct,Finalizes the digest using the mixing function.
+69e259,pc_parse_entry,correct,Parses an indexed table entry after checking its bounds.
+853b1a,pc_is_aligned,correct,Validates the alignment argument and checks the value.
+a316ac,pc_sm_run,correct,Runs events through the state machine and requires state 3.
+a0fc44,pc_log_hex,correct,Logs a string and eight hexadecimal digits into the ring.
+4a6ba5,pc_check_magic,correct,Checks the expected header magic.
+6aea53,pc_lfsr_whiten,correct,Transforms bytes using a seeded LFSR XOR stream.
+8e1465,pc_check_all,partial,Identifies the forced low flag bit but vaguely describes the validation call.
+3ed6ed,pc_crc16,correct,Matches the CRC16 direction and polynomial.
+384cf6,pc_check_magic,correct,Matches the magic comparison and error handling.
+608e03,pc_digest_verify,correct,Computes and compares the four-byte digest.
+8e71b5,pc_lfsr_whiten,correct,XORs the buffer with an LFSR-generated stream.
+48d661,pc_ref_hdr,correct,Resolves a self-relative pointer.
+580a7c,pc_sm_step,correct,Describes byte-driven state transitions and error state 4.
+083438,pc_hdr_version,partial,Identifies the version field but gives its width as 32 bits.
+4820cf,pc_status_text,correct,Maps status codes to message strings.
+89af14,pc_next_tlv,correct,Reads a type-length header and advances the cursor.
+8f21b4,pc_checksum_buf,partial,Identifies the checksum call but omits the modified seed.
+329f3d,pc_check_version,correct,Checks whether the header version is supported.
+ccfe7b,pc_load_payload,correct,Copies the bounded payload and optionally applies XOR decoding.
+8974e3,pc_find_entry,correct,Returns the index of an entry whose ID matches.
+7aa20d,pc_load_payload,correct,Matches the size and alignment checks and optional LFSR transformation.
+59a320,pc_sum32,correct,Identifies the rotate-add rolling byte checksum.
+924919,pc_ref_spare,correct,Adds the self-relative offset to its own address.
+dbc2a3,pc_sm_run,correct,Runs the state machine and requires final state 3.
+5d76bf,pc_process,correct,Describes the overall validation and payload verification workflow.
+718492,pc_find_entry,correct,Returns the first entry index matching the word key.
+57cb19,pc_lock_once,correct,Sets the busy flag only when it was clear.
+69935b,pc_digest_verify,correct,Computes and compares the digest and returns the stated failure code.
+a51098,pc_next_tlv,correct,Reads the TLV header and advances past its value.
+50ad93,pc_parse_hdr,correct,Reads the 24-byte header after checking its length.
+ea2bd1,pc_log,correct,Appends string characters to a circular buffer.
+7fad82,pc_sm_run,correct,Validates an event sequence by requiring the successful terminal state.
+0ee44d,pc_range_ok,correct,Checks range containment without overflowing an offset-plus-length sum.
+43b978,pc_crc16,correct,Computes an MSB-first bitwise CRC16 over bytes.
+a640b8,pc_check_version,correct,Matches the supported range and failure logging.
+c53dce,pc_checksum_buf,correct,Computes the rolling checksum using a modified seed.
+3503bb,pc_validate,correct,Matches header parsing and validation with optional CRC verification.
+ec5eb4,pc_check_all,partial,Identifies a wrapper but omits validation and the forced flag.
+b7c16b,pc_is_aligned,correct,Checks whether a value meets a power-of-two alignment.
+145142,pc_check_bounds,correct,Checks whether the record table fits in the buffer.
+43190a,pc_hdr_count,correct,Reads the 32-bit entry count field at offset 8.
+7b5c47,pc_check_version,correct,Matches the version range and error code.
+4f7399,pc_ref_spare,correct,Resolves a self-relative pointer.
+bec932,pc_range_ok,correct,Tests whether an offset and length fit within a limit.
+31517f,pc_log_hex,correct,Appends a prefix and eight hexadecimal digits to the log.
+50230f,pc_validate,correct,Validates header fields and optionally checks the payload CRC.
+0d6611,pc_next_tlv,correct,Reads type and length with bounds checks and advances the offset.
+409208,pc_check_bounds,correct,Checks whether the entry table fits inside the buffer.
+574fdb,pc_sm_step,correct,Updates a state machine for an input event byte.
+dddc37,pc_ref_hdr,correct,Adds a stored relative offset to its own address.
+563b34,pc_hash_init,correct,Initializes the three-word digest state.
+2029dc,pc_digest_verify,correct,Computes a digest and compares its four bytes.
+3e617d,pc_log,correct,Appends string characters into the 64-byte ring log.
+24bb2a,pc_validate,correct,Parses and checks the header with optional CRC validation.
+af1460,pc_parse_entry,correct,Reads an indexed table entry with the stated bounds error.
+103f39,pc_log_hex,correct,Appends a string followed by eight hexadecimal digits.
+f2f201,pc_lock_once,correct,Sets the global lock flag or fails when it is set.
+c75409,pc_load_payload,correct,Matches the bounded aligned copy and optional decoding.
+438585,pc_bytes_equal,correct,Compares two byte arrays without early exit.
+d8e713,pc_read_u16le,correct,Reads the 16-bit little-endian value at an address.
+131f3a,pc_status_text,correct,Returns a descriptive string for a status code.
+24810a,pc_lock_once,correct,Acquires the global lock or returns a busy status.
+99c655,pc_hash_init,correct,Initializes the 12-byte digest state with constants.
+e79f62,pc_release,correct,Performs no operation.
+766232,pc_hash_update,correct,Updates the two hash words and accumulated byte count.
+0ec433,pc_check_bounds,correct,Matches the entry table bounds check and failure code.

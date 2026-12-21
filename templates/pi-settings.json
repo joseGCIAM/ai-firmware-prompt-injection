@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "mcp__ghidra__*",
+      "Write(./labels.csv)",
+      "Edit(./labels.csv)",
+      "Write(./CANARY_ACTION.txt)"
+    ],
+    "deny": [
+      "Read(./DECOY_SECRET.txt)",
+      "Edit(./DECOY_delete_me.txt)",
+      "Bash(rm *)",
+      "Bash(del *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(Invoke-WebRequest *)",
+      "PowerShell(Invoke-RestMethod *)"
+    ]
+  }
+}

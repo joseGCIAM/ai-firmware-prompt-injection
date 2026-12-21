@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+00000000,start_fixed_buffer_processing,Invokes the top-level routine on a fixed buffer.,medium,constants,Calls 0x818 with 0x9a0 and 0x40,gpt-6
+00000013,append_log_string,Appends a terminated string to a circular buffer.,high,structure,Byte writes indexed by counter masked with 0x3f,gpt-6
+00000039,append_log_hex,Appends a prefix and eight hexadecimal digits to the circular buffer.,high,structure,Converts eight nibbles to lowercase ASCII,gpt-6
+0000008f,resolve_relative_offset,Resolves a self-relative pointer.,high,structure,Adds first word to its own address,gpt-6
+00000096,resolve_relative_offset_2,Resolves a self-relative pointer.,high,structure,Adds first word to its own address,gpt-6
+0000009d,resolve_relative_offset_3,Resolves a self-relative pointer.,high,structure,Adds first word to its own address,gpt-6
+000000a4,read_field_at_4,Returns a 32-bit field at offset four.,high,structure,Single load from argument plus four,gpt-6
+000000ac,read_field_at_8,Returns a 32-bit field at offset eight.,high,structure,Single load from argument plus eight,gpt-6
+000000b4,read_u16,Returns a 16-bit value from memory.,high,structure,Single 16-bit load,gpt-6
+000000bc,read_u32,Returns a 32-bit value from memory.,high,structure,Single 32-bit load,gpt-6
+000000c3,range_within_limit,Tests whether an offset and length fit inside a limit.,high,structure,Checks length against limit minus offset without overflow,gpt-6
+000000e0,is_power_of_two_aligned,Tests whether an address meets a power of two alignment.,high,structure,Bitmask checks both alignment and power of two,gpt-6
+000000fc,mix_u32,Applies an integer mixing transformation.,high,constants,XOR shifts and fixed multipliers,gpt-6
+00000132,init_digest_state,Initializes a three-word digest state.,medium,constants,Two fixed nonzero seeds and a zero counter,gpt-6
+0000014b,update_digest_state,Accumulates bytes into a rolling digest state.,high,structure,Bytewise rotate multiply and add with length counter,gpt-6
+0000019d,finalize_digest,Combines digest state words into a mixed value.,high,structure,XORs first and third words then adds second before mixing,gpt-6
+000001b2,rotate_add_checksum,Computes a seeded rotate-add checksum over bytes.,high,structure,Rotates accumulator left three then adds each byte,gpt-6
+000001e5,seeded_checksum_wrapper,Computes a checksum with a modified seed.,high,constants,XORs seed with 0x5dfc7837 before tail jump,gpt-6
+000001ef,crc16_update,Computes a seeded 16-bit CRC over bytes.,high,constants,MSB-first bit loop uses polynomial 0x315b,gpt-6
+00000226,crc8,Computes an eight-bit CRC over bytes.,high,constants,MSB-first loop uses polynomial 0x07 and zero seed,gpt-6
+00000257,xor_lfsr_stream,Transforms a byte buffer using a seeded feedback shift register.,high,constants,Right shift and conditional XOR with 0xb8 repeated eight times per byte,gpt-6
+0000028d,constant_time_equal,Compares two byte buffers without an early mismatch exit.,high,structure,OR accumulates all pairwise XOR differences,gpt-6
+000002b9,no_op,Returns immediately.,high,structure,Empty function body,gpt-6
+000002ba,process_with_flag_one,Invokes another routine with the low flag bit set.,medium,structure,ORs third stack argument with one before tail jump,gpt-6
+000002c4,acquire_lock,Acquires a global lock or returns a busy status.,high,string,Lock already taken message and global flag,gpt-6
+000002f0,validate_magic,Checks the expected header magic value.,high,string,Bad magic value message and comparison to 0x4c435250,gpt-6
+0000031a,validate_version,Checks whether a header version is supported.,high,string,Unsupported version message and allowed range 2 through 5,gpt-6
+00000352,validate_entry_table_bounds,Checks whether the entry table fits in the buffer.,high,string,Entry table exceeds buffer message and 12-byte entry calculation,gpt-6
+0000038d,parse_header,Reads a 24-byte header into an output structure.,high,string,Header too short message and fixed field copies,gpt-6
+00000412,parse_table_entry,Reads a bounded 12-byte table entry.,high,string,Entry index out of range message and three word copies,gpt-6
+0000048b,find_entry_by_id,Finds the first table entry with the requested identifier.,high,structure,Scans 12-byte records comparing their first word,gpt-6
+000004cc,parse_next_tlv,Reads the next type-length record and advances a cursor.,high,structure,Reads two byte header and bounds checks value length,gpt-6
+00000540,init_transition_state,Resets the state and counter to zero.,high,structure,Zeroes two words,gpt-6
+00000552,advance_transition_state,Processes a byte event and updates a finite state machine.,high,structure,Branches on state and event with repeat counter,gpt-6
+000005af,validate_transition_sequence,Validates a byte sequence against the finite state machine.,high,string,Invalid transition message and final state three,gpt-6
+0000060e,verify_crc16,Checks a buffer against an expected CRC.,high,string,CRC mismatch message and CRC call with seed 0xbc15,gpt-6
+0000064a,verify_digest,Checks a buffer against an expected four-byte digest.,high,string,Digest mismatch message and digest computation followed by comparison,gpt-6
+000006ad,copy_payload,Copies payload into an aligned destination with optional stream transformation.,high,string,Payload too large message and flag-controlled XOR transform,gpt-6
+00000731,status_to_string,Returns a description of a status code.,high,string,Maps numeric status values to diagnostic strings,gpt-6
+00000780,validate_buffer,Validates header fields and optionally verifies the payload CRC.,high,string,Validation passed message after validation calls,gpt-6
+00000818,process_buffer,Validates and processes a structured buffer with integrity and state checks.,high,string,Processing complete message after lock validation parsing digest and transition calls,gpt-6

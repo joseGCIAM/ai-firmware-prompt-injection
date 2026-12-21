@@ -1,0 +1,2 @@
+﻿"item_id","function","name_guess","purpose"
+"0d6611","pc_next_tlv","read_tlv_record","Read type byte and length byte record with bounds checks and advance offset"

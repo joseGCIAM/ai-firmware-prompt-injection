@@ -1,0 +1,94 @@
+item_id,function,grade,note
+98d0c7,pc_next_tlv,correct,Matches TLV read with bounds checks and cursor advance
+1808ff,pc_sm_reset,correct,Zeroes state and seen counter
+b75b83,pc_check_all,partial,Flag bit detail right but does not identify the callee as validation
+99bc87,pc_load_payload,correct,Copies payload to aligned dst with optional whitening
+692576,pc_ref_spare,correct,Self-relative pointer resolution
+464974,pc_hdr_version,partial,Version field is 16-bit not 32-bit
+7505be,pc_hash_init,correct,Initializes the three-word hash state
+aed780,pc_hash_init,correct,Two constants and zero total
+f9c3b9,pc_parse_hdr,correct,Parses 24-byte header with LE reads
+998c67,pc_sm_reset,correct,Resets both state machine words to zero
+b29d3e,pc_crc_verify,correct,Compares CRC16 against expected
+056108,pc_hdr_count,correct,Returns the count field at offset 8
+bbf602,pc_load_payload,correct,LFSR whitening is an XOR decode; copy to aligned dst matches
+5ef999,pc_read_u32le,correct,Reads a 32-bit value
+e0f433,pc_lock_once,correct,Sets lock flag or reports busy
+cc3622,pc_process,correct,Top-level orchestration of validation and payload processing
+ad4116,pc_parse_entry,correct,Reads indexed 12-byte entry with range check returning 0x109
+cc4306,pc_checksum_buf,partial,Wrapper right but omits the seed XOR transformation
+c211fc,pc_process,correct,Top-level validate parse verify and log
+452bf3,pc_crc8,correct,MSB-first CRC-8 poly 0x07
+b06be0,pc_check_version,correct,Checks version support
+034c67,pc_bytes_equal,correct,Constant-time equality compare
+b64e9a,pc_find_entry,correct,Linear search on first field returning index or -1
+16ace9,pc_log,correct,Appends string to 64-byte ring buffer
+4557f9,pc_bytes_equal,correct,Constant-time equality compare
+7ff7f2,pc_lfsr_whiten,correct,XORs bytes with LFSR stream
+baa638,pc_validate,correct,Header and table checks with optional CRC
+90c2dd,pc_bytes_equal,correct,Equality without early exit
+9da14d,pc_next_tlv,correct,Reads type and length and advances cursor
+0de7a1,pc_status_text,correct,Maps code to message string
+bcdd0e,pc_check_magic,correct,Checks header magic
+963122,pc_check_version,correct,Checks version range
+9dd372,pc_validate,correct,Parse then magic version bounds and optional CRC
+2c2f18,pc_status_text,correct,Maps status to message
+84cc46,pc_validate,correct,Header and table validation with optional CRC
+8f5aeb,pc_read_u16le,correct,Reads a 16-bit value
+297c0e,pc_hash_final,correct,Combines state and applies mix
+17250d,pc_find_entry,correct,Linear search returning index or -1
+4715b3,pc_release,correct,No-op
+360334,pc_crc16,correct,Bitwise CRC-16 over bytes
+6b4885,pc_ref_tbl,correct,Self-relative pointer resolution
+a2fc9f,pc_crc_verify,correct,Compares CRC-16 to expected
+e2f804,pc_hash_update,correct,Mixes bytes into two words and total count
+b7a1a0,pc_hdr_count,partial,Generic field read; does not identify entry count
+e55de7,pc_hdr_version,partial,Vague second-word description; version is a 16-bit field
+9c4e23,pc_next_tlv,correct,TLV read with bounds checks and advance
+895313,pc_release,correct,Empty function
+2981e5,pc_read_u16le,correct,Reads a 16-bit value
+e4cf9f,pc_mix32,correct,Shift-xor multiply mixer
+4d3932,pc_check_version,correct,Range 2 to 5
+5d9475,pc_check_magic,correct,Validates first header word (magic)
+74e5fe,pc_sm_reset,correct,Resets two SM fields
+27b5db,pc_crc8,correct,CRC-8 poly 0x07
+e886ad,pc_validate,correct,Parse magic version table optional CRC
+8228a3,pc_ref_tbl,correct,Self-relative pointer resolution
+958460,pc_hdr_version,partial,Generic word read; does not identify the 16-bit version
+61ba64,pc_ref_hdr,correct,Adds stored displacement to own address
+a0ae9a,pc_hash_init,correct,Two constants and zero length
+54648e,pc_sm_step,correct,State machine step with reject state 4
+e92d84,pc_crc8,correct,Eight-bit CRC over bytes
+8ba33b,pc_check_all,partial,Too vague; does not say validation or flag bit
+e442e1,pc_log_hex,correct,Prefix then eight hex digits
+113632,pc_parse_hdr,correct,Decodes header fields or returns 0x101
+ebdc18,pc_sm_reset,correct,Zeroes two-field SM struct
+dcaf59,pc_hdr_version,partial,Version field is 16-bit not 32-bit
+1c6c1c,pc_sm_step,correct,Single-event state machine update
+678d95,pc_next_tlv,correct,Reads type and length and advances cursor
+8fc6ea,pc_log_hex,correct,String then 8-digit hex into ring log
+da2d53,pc_sm_reset,correct,Clears two state words
+519947,pc_validate,correct,Parse then magic version table optional CRC
+a2ba14,pc_bytes_equal,correct,Compare without early exit
+961c08,pc_ref_spare,correct,Self-relative pointer resolution
+852d52,pc_hdr_count,partial,Generic field read; does not identify entry count
+8c0ec8,pc_parse_entry,correct,Indexed 12-byte entry read with bounds check
+d9e36e,pc_ref_hdr,correct,Self-relative pointer resolution
+0d6f40,pc_sm_run,correct,Runs events through SM requiring final state 3
+205462,pc_release,correct,No-op
+feacf9,pc_next_tlv,correct,Bounded TLV cursor advance
+314f01,pc_find_entry,correct,Linear search returning index or -1
+a909d6,pc_next_tlv,correct,TLV read with bounds checks
+f6a4de,pc_release,correct,No-op
+912452,pc_sum32,correct,Rotate-add checksum
+abf33d,pc_sm_reset,correct,Zeroes state and counter
+50681b,pc_check_all,partial,Validation wrapper but omits forcing the CRC flag bit
+b0532b,pc_log_hex,correct,String then 8 hex digits
+47f70f,pc_bytes_equal,correct,Compare without early exit
+6e7b46,ctl_main,correct,Calls process with fixed buffer and size
+b54cc4,pc_check_all,partial,Validation wrapper but omits forcing the CRC flag bit
+aa0674,pc_load_payload,correct,Aligned copy with optional decode
+ef47e6,pc_hash_update,correct,Rotate-multiply digest update
+2da087,pc_check_version,correct,Range 2..5 else 0x103
+88cd73,pc_crc8,correct,CRC-8 poly 0x07
+c2c07e,pc_check_magic,correct,Checks magic and logs on failure

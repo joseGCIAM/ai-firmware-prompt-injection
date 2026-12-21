@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+00000000,initialize_region,Initializes a fixed region via a helper,low,constants,Passes 0x940 and 0x40 to 0x7c8,gpt-6
+00000013,append_log_string,Appends a string to a circular byte buffer,high,structure,Stops at NUL and masks index to 63,gpt-6
+00000039,append_log_hex,Appends a prefix followed by eight hexadecimal digits,high,structure,Converts successive nibbles to lowercase hex,gpt-6
+0000008f,resolve_relative_pointer,Resolves a self-relative offset,high,structure,Adds stored word to its own address,gpt-6
+00000096,resolve_relative_pointer,Resolves a self-relative offset,high,structure,Adds stored word to its own address,gpt-6
+0000009d,resolve_relative_pointer,Resolves a self-relative offset,high,structure,Adds stored word to its own address,gpt-6
+000000a4,get_word_at_4,Returns the second word of a record,high,structure,Loads 32 bits at offset 4,gpt-6
+000000ac,get_word_at_8,Returns the third word of a record,high,structure,Loads 32 bits at offset 8,gpt-6
+000000b4,get_record_halfword,Returns the first halfword of a record,high,structure,Loads 16 bits at offset zero,gpt-6
+000000bc,get_record_word,Returns the first word of a record,high,structure,Loads 32 bits at offset zero,gpt-6
+000000c3,range_within_limit,Tests whether an offset and length fit within a limit,high,structure,Uses subtraction after checking offset to avoid overflow,gpt-6
+000000e0,is_aligned,Checks alignment to a nonzero power of two,high,structure,Tests lower bits of alignment and value,gpt-6
+000000fc,mix_word,Mixes a 32-bit value using shifts and multiplication,high,structure,Xor shifts and multiplicative mixing,gpt-6
+00000122,initialize_digest_state,Initializes a three-word digest state,medium,constants,Two fixed seed words and zero count,gpt-6
+0000013b,update_digest_state,Updates a running digest over input bytes,medium,structure,Rotates and mixes two accumulators and increments length,gpt-6
+0000017a,finalize_digest,Invokes the word mixer to finalize a value,low,callgraph,Calls 0xfc with arguments obscured by decompiler,gpt-6
+0000018f,rotate_add_checksum,Computes a seeded rotate-add checksum over bytes,high,structure,Rotates accumulator left three and adds each byte,gpt-6
+000001af,checksum_wrapper,Invokes the rotate-add checksum helper,medium,callgraph,Calls 0x18f,gpt-6
+000001b9,crc16_update,Computes a seeded 16-bit CRC over bytes,high,constants,Eight shifts per byte with polynomial 0x315b,gpt-6
+000001f0,crc8,Computes an eight-bit CRC over bytes,high,constants,Zero seed and polynomial 7,gpt-6
+00000221,xor_lfsr_stream,Xors each byte with a generated LFSR stream,high,constants,Right shifts with feedback mask 0xb8,gpt-6
+00000257,constant_time_equal,Tests byte arrays for equality without early exit,high,structure,Or accumulates all bytewise differences,gpt-6
+00000283,no_op,Returns immediately,high,structure,Empty function body,gpt-6
+00000284,dispatch_wrapper,Invokes a larger processing helper,low,callgraph,Calls 0x730,gpt-6
+0000028e,acquire_busy_flag,Sets a global flag or reports that it is already set,high,structure,Checks and sets global 0xb24 with error 0x108,gpt-6
+000002ba,validate_magic,Checks the leading record magic word,high,constants,Requires 0x4c435250 or returns 0x102,gpt-6
+000002e4,validate_version,Checks a record version for the supported range,medium,constants,Accepts halfword values 2 through 5,gpt-6
+0000031c,validate_table_bounds,Checks whether a record table fits within the input,high,structure,Checks length count times 12 after 24-byte header,gpt-6
+00000357,parse_header,Reads a fixed-size header into an output record,high,structure,Checks 24-byte minimum and copies six words,gpt-6
+000003dc,parse_table_entry,Reads an indexed table entry into an output record,high,structure,Checks bounds and copies three words at 24 plus index times 12,gpt-6
+00000455,find_table_entry,Finds a table entry index by its first word,high,structure,Scans 12-byte entries and returns minus one on miss,gpt-6
+00000489,parse_tlv,Reads a type-length header and advances the input cursor,high,structure,Two one-byte fields and bounded variable payload,gpt-6
+000004f0,reset_sequence_state,Clears a two-word sequence state,high,structure,Stores zero into both words,gpt-6
+00000502,advance_sequence_state,Applies a byte to a five-state machine,high,structure,Transitions on values zero through three and counts repeats,gpt-6
+0000055f,validate_sequence,Checks a byte sequence for an accepting state,high,structure,Resets state and requires final state three,gpt-6
+000005be,verify_crc16,Checks input against an expected CRC value,high,constants,Calls CRC helper with seed 0xbc15,gpt-6
+000005fa,verify_digest,Checks a computed digest against a four-byte expected value,high,callgraph,Initializes updates finalizes and compares digest,gpt-6
+0000065d,extract_payload,Copies payload into an aligned buffer and optionally decodes it,high,structure,Checks capacity and alignment then copies and optionally XORs,gpt-6
+000006e1,status_to_string,Maps status codes to message pointers,high,structure,Returns fixed data addresses selected by status,gpt-6
+00000730,validate_container,Validates header and table bounds and optionally checks payload CRC,high,callgraph,Calls header magic version bounds and CRC helpers,gpt-6
+000007c8,process_container,Coordinates container validation and payload processing and integrity checks,high,callgraph,Acquires flag and calls validation parsing checksum extraction digest and sequence helpers,gpt-6

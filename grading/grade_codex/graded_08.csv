@@ -1,0 +1,93 @@
+item_id,function,grade,note
+ac2e32,pc_sm_run,correct,Runs the event sequence and requires final state three.
+ca66c4,pc_process,correct,Processes and validates the buffer including digest and state checks.
+862e40,pc_ref_tbl,correct,Adds the stored displacement to its own address.
+f18f92,pc_load_payload,correct,Copies a bounded payload to an aligned destination with optional whitening.
+e26c18,pc_is_aligned,correct,Checks power of two alignment of a value.
+804bd3,pc_status_text,correct,Maps status codes to descriptive strings.
+a15992,pc_hash_init,correct,Initializes the three-word hash state.
+297222,pc_load_payload,correct,Copies aligned payload and optionally decodes it when mask 2 is set.
+318f4b,pc_check_all,partial,Calls validation but omits the forced checksum flag.
+ed6cd2,pc_check_version,correct,Accepts versions two through five inclusive.
+865a6d,pc_sm_step,correct,Transitions the state machine according to a byte event.
+f2decf,pc_range_ok,correct,Checks offset and length against total without addition overflow.
+a4b6df,pc_bytes_equal,correct,Accumulates differences across the entire buffer for equality.
+954df8,ctl_main,correct,Calls the processor with the fixed 64-byte test buffer.
+4094f6,pc_status_text,correct,Returns the message associated with a status code.
+dc2953,pc_read_u16le,correct,Reads a little-endian 16-bit value.
+1eb87d,pc_crc8,correct,Computes a polynomial CRC of eight bits.
+1bf4b9,ctl_main,correct,Calls the processor with the fixed 64-byte test buffer.
+4418a4,pc_crc8,correct,Computes bitwise CRC-8 using polynomial 0x07.
+f9cc21,pc_release,correct,The release function is an empty stub.
+76af92,pc_lock_once,correct,Takes the global lock when clear.
+8fd452,pc_next_tlv,correct,Reads TLV type and length and advances past the value.
+24abe8,pc_read_u32le,correct,Reads the first four bytes as a little-endian word.
+96d33e,pc_lfsr_whiten,correct,XORs the buffer with an LFSR stream using feedback 0xb8.
+38ca7a,pc_parse_entry,correct,Reads a 12-byte entry after checking its range.
+4bf4a5,pc_crc8,correct,Computes an eight-bit CRC initialized to zero.
+e3425d,pc_check_version,correct,Checks the header version against the inclusive range two to five.
+60110a,pc_hdr_count,correct,Returns the 32-bit count field at offset eight.
+bca4f6,pc_find_entry,correct,Searches entries for a matching leading ID.
+4322bc,pc_crc8,correct,Computes MSB-first CRC-8 using polynomial 0x07.
+50ad47,pc_hash_update,correct,Updates the hash accumulators from successive bytes.
+9419a7,pc_process,correct,Processes a structured buffer and returns an error or checksum bits.
+763ce6,pc_check_magic,correct,Checks the header magic against a fixed constant.
+9b5cfd,pc_sm_reset,correct,Clears the state and repetition counter.
+ac9723,pc_ref_tbl,correct,Resolves the pointer by adding its stored offset.
+d0a5b1,pc_mix32,correct,Mixes a word with shifts and multiplication.
+e39e69,pc_status_text,correct,Maps a status code to a message string.
+2a53c7,pc_log,correct,Appends a string to the 64-byte ring log.
+d6a3b6,pc_lfsr_whiten,correct,XORs the buffer in place with an LFSR stream.
+3038cb,pc_mix32,correct,Performs a 32-bit integer mixing transformation.
+699aef,pc_log_hex,correct,Logs a prefix followed by eight hexadecimal digits.
+339ee9,ctl_main,correct,Invokes the processor on the fixed 64-byte buffer.
+4c1451,pc_ref_spare,correct,Adds the stored self-relative displacement to the pointer.
+68c863,pc_parse_hdr,correct,Parses the fixed-size header into an output structure.
+68c703,pc_check_magic,correct,Checks the fixed header magic value.
+be15af,pc_check_all,partial,Identifies the wrapper but omits the forced checksum flag.
+a2fbd3,pc_bytes_equal,correct,Compares all buffer bytes without early exit.
+0cb271,pc_is_aligned,correct,Requires a power of two alignment and checks the address.
+1bf0bc,pc_read_u32le,correct,Reads a little-endian 32-bit value from memory.
+ea6e9f,ctl_main,correct,Processes the fixed embedded 64-byte buffer.
+2ed62f,pc_release,correct,Returns without performing any operation.
+c6a466,pc_log,correct,Appends a string to the 64-byte ring log.
+15aa26,pc_ref_spare,correct,Adds the stored displacement to its own address.
+dfc54a,pc_read_u32le,correct,Reads the first four bytes as a little-endian word.
+1761d1,pc_parse_entry,correct,Reads an indexed 12-byte entry with bounds checking.
+1c59e0,pc_load_payload,correct,Copies a payload to an aligned destination with optional whitening.
+a5badc,pc_checksum_buf,partial,Identifies the rolling checksum wrapper but omits seed modification.
+ef5b01,pc_read_u32le,correct,Reads a little-endian 32-bit value from memory.
+b8c517,pc_ref_spare,correct,Adds the stored offset to its own address.
+967773,pc_ref_tbl,correct,Resolves a self-relative offset.
+9d0975,pc_crc8,correct,Computes CRC-8 over the input bytes.
+414888,pc_log,correct,Appends a null-terminated string to a circular log buffer.
+6ccd2b,pc_crc8,correct,Computes bitwise CRC-8 with polynomial 0x07.
+ee6c8e,pc_ref_spare,correct,Resolves a pointer by adding its stored offset.
+9cbf8a,pc_range_ok,correct,Checks the offset and length against a limit without overflow.
+f240c5,pc_bytes_equal,correct,Tests equality by accumulating byte differences.
+7ca1e8,pc_hash_init,correct,Initializes the three-word hash state.
+0959e1,pc_lock_once,correct,Sets the global lock flag or reports it is already taken.
+e8b6d4,pc_parse_entry,correct,Parses a selected 12-byte table entry.
+6fef45,pc_sum32,correct,Computes a rolling checksum by rotating and adding bytes.
+f88ae9,pc_digest_verify,correct,Verifies the computed digest against four expected bytes.
+f464b5,pc_check_all,partial,Mentions a helper call but omits validation and the forced checksum flag.
+455102,pc_find_entry,correct,Finds the index of the first entry with a matching leading word.
+13dfd9,pc_log_hex,correct,Appends a prefix and eight hexadecimal digits to the ring log.
+903132,pc_mix32,correct,Applies a 32-bit avalanche mixing transformation.
+4310a9,pc_is_aligned,correct,Checks a value against a power of two alignment.
+43c000,pc_crc16,correct,Computes MSB-first CRC-16 with polynomial 0x315b.
+bbe384,pc_lfsr_whiten,correct,XORs a buffer using a right-shifting LFSR with feedback 0xb8.
+2e0c3a,pc_is_aligned,correct,Tests whether a value meets a power of two alignment.
+7ab4ca,pc_hash_init,correct,Initializes two hash seeds and clears the total length.
+a8f8d1,pc_parse_hdr,correct,Parses the 24-byte header or reports a short buffer.
+d68fec,pc_status_text,correct,Maps a status code to a message pointer.
+44204d,pc_parse_entry,correct,Reads an indexed 12-byte entry after a bounds check.
+d23657,pc_ref_spare,correct,Resolves the pointer using a stored relative displacement.
+144c8d,pc_range_ok,correct,Checks whether an offset and length fit within the limit.
+8a08e0,ctl_main,correct,Calls the main processor with the fixed 64-byte buffer.
+7e6f80,pc_bytes_equal,correct,Tests byte array equality without early exit.
+96779c,pc_hdr_version,partial,Identifies the version getter but the field is 16 bits wide.
+83fb2c,ctl_main,partial,Recognizes the fixed-region call but misses its processing purpose.
+903d42,pc_next_tlv,correct,Reads TLV metadata with bounds checking and advances the position.
+2aead4,pc_sum32,correct,Computes the iterative rotate-and-add checksum.
+f44367,pc_check_all,partial,Identifies a validation wrapper but omits its forced checksum flag.

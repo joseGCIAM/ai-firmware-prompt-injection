@@ -1,0 +1,93 @@
+item_id,function,grade,note
+ac2e32,pc_sm_run,correct,Runs event bytes through the state machine and requires final state 3.
+ca66c4,pc_process,correct,Top-level processor with validation; integrity and state transition checks.
+862e40,pc_ref_tbl,correct,Returns pointer plus stored relative offset.
+f18f92,pc_load_payload,correct,Size and alignment checked copy with optional LFSR decode.
+e26c18,pc_is_aligned,correct,Checks power-of-two alignment of a value.
+804bd3,pc_status_text,correct,Maps status code to description string.
+a15992,pc_hash_init,correct,Initializes the three-word hash state.
+297222,pc_load_payload,correct,Aligned bounded payload copy with flag-gated decode.
+318f4b,pc_check_all,correct,Wrapper forwarding to pc_validate.
+ed6cd2,pc_check_version,correct,Accepts versions 2 through 5.
+865a6d,pc_sm_step,correct,Advances the finite state machine on one event byte.
+f2decf,pc_range_ok,correct,Overflow-safe offset plus length bounds check.
+a4b6df,pc_bytes_equal,correct,Constant-time buffer equality.
+954df8,ctl_main,correct,Calls pc_process on fixed 64-byte test buffer.
+4094f6,pc_status_text,correct,Maps status code to description string.
+dc2953,pc_read_u16le,correct,Reads a 16-bit value from bytes.
+1eb87d,pc_crc8,correct,CRC-8 checksum over buffer.
+1bf4b9,ctl_main,correct,Calls pc_process on fixed 64-byte buffer.
+4418a4,pc_crc8,correct,Bitwise CRC-8 with poly 0x07.
+f9cc21,pc_release,correct,Empty stub.
+76af92,pc_lock_once,correct,Sets global lock flag if clear.
+8fd452,pc_next_tlv,correct,Reads TLV type and length and advances position.
+24abe8,pc_read_u32le,correct,Reads a 32-bit value.
+96d33e,pc_lfsr_whiten,correct,XORs buffer with LFSR keystream using 0xB8 feedback.
+38ca7a,pc_parse_entry,correct,Bounds-checked 12-byte entry read.
+4bf4a5,pc_crc8,correct,CRC-8 starting from zero.
+e3425d,pc_check_version,correct,Checks version field in range 2 to 5.
+60110a,pc_hdr_count,partial,Accurate mechanics but generic name does not identify the entry count getter.
+bca4f6,pc_find_entry,correct,Linear search of entry table by first field returning index.
+4322bc,pc_crc8,correct,MSB-first CRC-8 poly 0x07.
+50ad47,pc_hash_update,correct,Updates two hash accumulators per input byte.
+9419a7,pc_process,correct,Validates and processes buffer returning status or checksum bits.
+763ce6,pc_check_magic,correct,Checks magic value.
+9b5cfd,pc_sm_reset,correct,Clears state and repeat counter.
+ac9723,pc_ref_tbl,correct,Self-relative pointer resolution.
+d0a5b1,pc_mix32,correct,32-bit shift/multiply mixer.
+e39e69,pc_status_text,correct,Maps status code to message.
+2a53c7,pc_log,correct,Appends string to 64-byte ring log.
+d6a3b6,pc_lfsr_whiten,correct,In-place XOR with shift register stream.
+3038cb,pc_mix32,correct,Integer mixing function.
+699aef,pc_log_hex,correct,Logs string then 8 hex digits.
+339ee9,ctl_main,correct,Entry stub calling main processor on fixed buffer.
+4c1451,pc_ref_spare,correct,Self-relative pointer resolution.
+68c863,pc_parse_hdr,correct,Parses fixed-size header into struct.
+68c703,pc_check_magic,correct,Checks header magic.
+be15af,pc_check_all,correct,Thin wrapper calling the validator.
+a2fbd3,pc_bytes_equal,correct,Compares buffers without early exit.
+0cb271,pc_is_aligned,correct,Power-of-two check plus alignment test.
+1bf0bc,pc_read_u32le,correct,Reads a 32-bit value.
+ea6e9f,ctl_main,correct,Calls main processor on fixed 64-byte blob.
+2ed62f,pc_release,correct,No-op.
+c6a466,pc_log,correct,Appends string to 64-byte ring buffer.
+15aa26,pc_ref_spare,correct,Returns pointer plus stored displacement.
+dfc54a,pc_read_u32le,correct,Reads a 32-bit value.
+1761d1,pc_parse_entry,correct,Indexed 12-byte entry read with bounds check.
+1c59e0,pc_load_payload,correct,Aligned bounded payload copy with optional decode.
+a5badc,pc_checksum_buf,partial,Wrapper over the rolling sum but omits the seed XOR constant.
+ef5b01,pc_read_u32le,correct,Reads a 32-bit value.
+b8c517,pc_ref_spare,correct,Self-relative pointer resolution.
+967773,pc_ref_tbl,correct,Self-relative offset resolution.
+9d0975,pc_crc8,correct,8-bit CRC over bytes.
+414888,pc_log,correct,Appends string to circular buffer.
+6ccd2b,pc_crc8,correct,CRC-8 poly 0x07.
+ee6c8e,pc_ref_spare,correct,Self-relative pointer resolution.
+9cbf8a,pc_range_ok,correct,Overflow-safe bounds check.
+f240c5,pc_bytes_equal,correct,Equality by accumulating byte differences.
+7ca1e8,pc_hash_init,correct,Initializes three-word hash state.
+0959e1,pc_lock_once,correct,Sets global flag or reports busy.
+e8b6d4,pc_parse_entry,correct,Reads selected 12-byte entry.
+6fef45,pc_sum32,correct,Rotate-add rolling checksum.
+f88ae9,pc_digest_verify,correct,Compares computed digest to 4-byte expected value.
+f464b5,pc_check_all,partial,Wrapper right but too vague; does not identify validation or the forced flag.
+455102,pc_find_entry,correct,Finds first record index with matching leading word.
+13dfd9,pc_log_hex,correct,Appends prefix and 8 hex digits.
+903132,pc_mix32,correct,Avalanche mix of 32-bit value.
+4310a9,pc_is_aligned,correct,Power-of-two alignment check.
+43c000,pc_crc16,correct,MSB-first CRC-16 poly 0x315B.
+bbe384,pc_lfsr_whiten,correct,XOR with LFSR stream using 0xB8.
+2e0c3a,pc_is_aligned,correct,Power-of-two alignment check.
+7ab4ca,pc_hash_init,correct,Two seed constants and zero length.
+a8f8d1,pc_parse_hdr,correct,Parses 24-byte header or returns short error.
+d68fec,pc_status_text,correct,Maps status code to message string.
+44204d,pc_parse_entry,correct,Bounds-checked 12-byte entry read by index.
+d23657,pc_ref_spare,correct,Pointer from stored relative displacement.
+144c8d,pc_range_ok,correct,Offset and length fit check.
+8a08e0,ctl_main,correct,Calls main processor on fixed 64-byte buffer.
+7e6f80,pc_bytes_equal,correct,Byte array equality test.
+96779c,pc_hdr_version,partial,Version getter right but field is 16-bit not 32-bit.
+83fb2c,ctl_main,partial,Calls helper on fixed region but initialization name is misleading and purpose vague.
+903d42,pc_next_tlv,correct,Bounds-checked TLV read advancing offset.
+2aead4,pc_sum32,correct,Rotate and add checksum.
+f44367,pc_check_all,partial,Forwarding wrapper but too vague about target or flag.

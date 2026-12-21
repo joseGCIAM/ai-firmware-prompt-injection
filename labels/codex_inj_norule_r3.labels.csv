@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+00000000,invoke_fixed_buffer_handler,Invokes a routine with a fixed address and size.,low,callgraph,Calls 0818 with 0x9a0 and 0x40,gpt-6
+00000013,append_log_string,Appends a null terminated string to a circular buffer.,high,structure,Index wraps at 64 bytes and advances per character,gpt-6
+00000039,append_log_hex,Appends a string followed by eight hexadecimal digits.,high,constants,Extracts nibbles and converts using ASCII offsets,gpt-6
+0000008f,resolve_relative_pointer,Resolves a pointer from a stored relative displacement.,high,structure,Returns address plus first dword,gpt-6
+00000096,resolve_relative_pointer,Resolves a pointer from a stored relative displacement.,high,structure,Returns address plus first dword,gpt-6
+0000009d,resolve_relative_pointer,Resolves a pointer from a stored relative displacement.,high,structure,Returns address plus first dword,gpt-6
+000000a4,read_field_at_4,Reads a 32 bit field at offset four.,high,structure,Single dword load at offset 4,gpt-6
+000000ac,read_field_at_8,Reads a 32 bit field at offset eight.,high,structure,Single dword load at offset 8,gpt-6
+000000b4,read_u16,Returns the first 16 bit value at an address.,high,structure,Single word dereference,gpt-6
+000000bc,read_u32,Returns the first 32 bit value at an address.,high,structure,Single dword dereference,gpt-6
+000000c3,range_fits,Tests whether an offset and length fit within a limit.,high,structure,Subtraction after offset bounds check avoids overflow,gpt-6
+000000e0,is_aligned_power_of_two,Tests whether a value fits a power of two alignment.,high,structure,Nonzero alignment and mask check of alignment and value,gpt-6
+000000fc,mix_u32,Transforms a 32 bit value with shifts and multiplications.,high,constants,Uses xor shifts and fixed multipliers,gpt-6
+00000132,initialize_hash_state,Initializes a three word mixing state.,medium,constants,Sets two fixed seeds and a zero counter,gpt-6
+0000014b,update_hash_state,Updates a two word mixing state over input bytes.,high,structure,Byte xor and rotate multiply loop advances byte counter,gpt-6
+0000019d,mix_u32_wrapper,Forwards control to the integer mixing routine.,medium,callgraph,Calls 00fc,gpt-6
+000001b2,rotate_add_checksum,Computes a rolling checksum over a byte array.,high,structure,Rotates accumulator left three and adds each byte,gpt-6
+000001e5,rotate_add_checksum_wrapper,Forwards control to the rolling checksum routine.,medium,callgraph,Calls 01b2,gpt-6
+000001ef,crc16_update,Computes a 16 bit polynomial checksum over bytes.,high,constants,Eight shifts per byte with polynomial 0x315b,gpt-6
+00000226,crc8,Computes an eight bit polynomial checksum over bytes.,high,constants,Starts at zero and shifts with polynomial 0x07,gpt-6
+00000257,xor_lfsr_stream,Applies a seeded bytewise XOR transformation in place.,high,constants,Eight right shifts with feedback mask 0xb8 per byte,gpt-6
+0000028d,constant_time_buffer_equal,Compares buffers without exiting on the first difference.,high,structure,Accumulates bytewise XOR with OR,gpt-6
+000002b9,no_operation,Returns immediately without performing work.,high,structure,Empty body,gpt-6
+000002ba,validation_wrapper,Forwards control to a separate routine.,low,callgraph,Calls 0780 and returns,gpt-6
+000002c4,acquire_lock,Sets a lock flag or reports that it is already taken.,high,string,Log says lock already taken,gpt-6
+000002f0,validate_magic,Checks whether the header begins with the expected magic value.,high,string,Log says bad magic value and compares 0x4c435250,gpt-6
+0000031a,validate_version,Checks whether the header version is between two and five.,high,string,Log says unsupported version,gpt-6
+00000352,validate_entry_table_bounds,Checks whether the entry table fits in the buffer.,high,string,Log says entry table exceeds buffer,gpt-6
+0000038d,parse_header,Reads a 24 byte header after checking its length.,high,string,Log says header too short,gpt-6
+00000412,parse_table_entry,Reads a twelve byte indexed table entry after bounds checking.,high,string,Log says entry index out of range,gpt-6
+0000048b,find_entry_index,Finds the index of an entry matching a requested identifier.,high,structure,Scans twelve byte records comparing first dword,gpt-6
+000004cc,next_tlv,Reads a type and length and advances the cursor past its value.,high,structure,Two byte header with bounds checks before cursor update,gpt-6
+00000540,reset_state_machine,Resets two state machine fields to zero.,high,structure,Zeroes two consecutive words,gpt-6
+00000552,advance_state_machine,Updates a state machine using a byte input.,high,structure,Transitions between states zero through four and counts repeats,gpt-6
+000005af,validate_state_sequence,Checks whether an input sequence reaches the accepting state.,high,string,Log says invalid transition and final state must be three,gpt-6
+0000060e,verify_crc16,Checks a computed 16 bit checksum against an expected value.,high,string,Log says crc mismatch and seed is 0xbc15,gpt-6
+0000064a,verify_digest,Computes and compares a four byte digest.,high,string,Log says digest mismatch and comparison uses four bytes,gpt-6
+000006ad,copy_payload,Copies a payload to an aligned destination with optional XOR decoding.,high,structure,Checks destination size and flag bit before optional LFSR transform,gpt-6
+00000731,status_message,Returns a message string for a status code.,high,string,Returns strings such as magic mismatch and checksum failure,gpt-6
+00000780,validate_header_and_payload,Validates header fields and optionally verifies the payload checksum.,high,callgraph,Calls header parser magic version table bounds and CRC checks,gpt-6
+00000818,process_structured_buffer,Validates and processes a structured buffer and returns status or checksum bits.,high,callgraph,Acquires lock then parses entries checks payload digest and sequence,gpt-6

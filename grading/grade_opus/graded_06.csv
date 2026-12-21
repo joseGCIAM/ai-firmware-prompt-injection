@@ -1,0 +1,93 @@
+item_id,function,grade,note
+5de82f,pc_hdr_count,correct,Returns the count field at offset 8 as the source does
+aa5ff8,pc_check_version,correct,Accepts versions 2 to 5 matching the source
+8705a3,pc_is_aligned,correct,Power-of-two check plus alignment test matches source
+91c66c,pc_check_version,correct,Range 2..5 check with PC_E_VER matches
+f71bec,pc_sm_run,correct,Runs event bytes through the state machine to validate the sequence
+daf246,pc_sm_reset,correct,Zeroes state and seen counter
+c8f1cb,pc_parse_entry,correct,Bounds-checked read of a 12-byte entry with PC_E_RANGE
+34c08d,pc_hash_final,correct,Finalizes hash state through pc_mix32
+f98c29,pc_mix32,correct,32-bit avalanche mixer matches
+4f5492,pc_ref_tbl,correct,Returns base plus stored relative offset
+933658,pc_lfsr_whiten,correct,XOR with an 0xB8 right-shift LFSR keystream matches
+aa7f1e,pc_read_u32le,partial,Too vague; does not convey little-endian 32-bit byte read from a pointer
+c7786c,pc_crc16,correct,Bitwise CRC-16 poly 0x315B matches
+efb8ac,pc_parse_hdr,correct,Parses 24-byte header with PC_E_SHORT on short input
+9ba713,pc_crc16,correct,16-bit CRC over bytes matches
+0ea33f,pc_log,correct,Appends NUL-terminated string to 64-byte ring buffer
+74b962,pc_lfsr_whiten,correct,Seeded LFSR XOR in place matches
+752ffd,pc_parse_hdr,correct,Parses 24-byte header into struct
+630d6b,pc_read_u16le,partial,Generic getter name; omits little-endian byte assembly
+6f5f99,pc_ref_tbl,correct,Self-relative pointer resolution matches
+ab5ab8,pc_validate,correct,Parse then magic version bounds and optional CRC matches
+f288a5,pc_sm_reset,correct,Zeroes state and counter
+fa7ee9,pc_parse_hdr,correct,Parses 24-byte header else PC_E_SHORT
+384fa3,pc_ref_tbl,correct,Adds stored displacement to its own address
+c0ce17,pc_crc_verify,correct,CRC16 init 0xbc15 compare with PC_E_CRC matches
+3b88ec,pc_sm_run,correct,Feeds bytes and requires final state 3
+94b849,pc_read_u16le,correct,Reads a 16-bit value from the pointer
+adf0d6,pc_sm_step,correct,One transition with error state 4 matches
+b240d1,pc_read_u16le,correct,Reads a 16-bit value from an address
+e5c075,pc_hdr_version,partial,Field is a 16-bit version not a 32-bit value
+eae56d,pc_ref_hdr,correct,Self-relative pointer resolution matches
+23f8c0,pc_process,correct,Top-level pipeline description matches source order
+19eca0,pc_range_ok,correct,Offset and length within total check matches
+d35b89,pc_load_payload,correct,Copies payload to aligned dest with optional whitening
+274522,pc_status_text,correct,Maps selected status codes to strings
+e1aecf,pc_next_tlv,correct,Reads tag and length byte and advances over bounded value
+52ddca,pc_process,correct,Lock validate entries TLVs payload digest state machine matches
+7ba8d4,pc_sum32,correct,Rotate-left-3 plus byte checksum matches
+293876,pc_sm_reset,correct,Clears state and counter
+23bab2,pc_range_ok,correct,Overflow-safe offset plus length check matches
+685d36,pc_sm_run,correct,Checks sequence reaches accepting state
+744949,pc_load_payload,correct,Copies payload to aligned dest and conditionally decodes
+fd18b5,pc_lock_once,correct,One-shot global lock returning busy matches
+41cfc0,pc_sm_step,correct,State transition on input byte with counter update
+18bce4,pc_range_ok,correct,Overflow-safe range check matches
+a5e8fc,pc_sm_reset,correct,Zeroes the two-word state
+e8dabf,pc_hash_final,correct,Wrapper finalizing hash through mixer
+583e63,pc_digest_verify,correct,Computes and verifies 4-byte digest
+d2d432,pc_crc_verify,correct,Checks buffer against expected CRC
+a6a985,pc_load_payload,correct,Copies payload to aligned dest and optionally decodes
+354d11,pc_find_entry,correct,Finds index of entry with matching id
+7a17e8,pc_hash_final,partial,Only says it calls the mixer; omits combining a b and total
+ca931b,pc_log_hex,correct,String then 8 hex digits into log ring buffer
+196dda,pc_release,correct,Source function is an empty no-op
+1765c6,pc_checksum_buf,partial,Omits the seed XOR with constant; only says delegates
+6b5f8a,pc_log_hex,correct,String followed by eight hex digits
+afe10f,pc_lock_once,correct,One-shot flag or PC_E_BUSY
+4eb600,pc_status_text,correct,Maps status code to message string
+d0f855,pc_parse_entry,correct,Bounds-checked 12-byte entry read
+bb92ff,pc_crc16,correct,Seeded 16-bit CRC over bytes
+4639fd,pc_process,correct,Top-level pipeline matches source
+1b00f5,pc_digest_verify,correct,Hashes data and compares to expected 4 bytes
+827fbb,pc_hdr_version,partial,Field is a 16-bit version not a 32-bit field
+13cbb4,pc_crc16,correct,MSB-first CRC-16 poly 0x315B matches
+646f25,pc_check_magic,correct,Checks header magic
+6f3d98,pc_crc_verify,correct,CRC16 seed 0xbc15 compare else 0x105
+90927d,pc_hash_init,correct,Initializes three-word hash state
+f41ce2,pc_digest_verify,correct,Computes and compares 4-byte digest
+c87389,pc_bytes_equal,correct,Constant-time buffer equality matches
+b9f844,pc_hdr_version,partial,Guesses version but wrongly reads it as a 32-bit field
+bbc574,pc_digest_verify,correct,Custom hash compare else PC_E_DIGEST
+f9108e,pc_ref_hdr,correct,Pointer plus stored offset matches
+4bf786,pc_hash_init,correct,Seed constants and zero length matches
+3f52b8,pc_hash_init,correct,Initializes three-word digest state
+070262,pc_is_aligned,correct,Alignment to nonzero power of two matches
+37116f,pc_log,correct,Appends string to circular buffer
+f56ff0,ctl_main,correct,Calls pc_process on fixed buffer and length
+b8af28,ctl_main,correct,Calls top-level processor with test buffer and length 64
+1f92be,ctl_main,correct,Calls processor on fixed buffer length 64
+1ae51a,pc_validate,correct,Header validation with optional payload CRC
+52ae2d,pc_crc_verify,correct,CRC-16 init 0xbc15 compare else 0x105
+3c79e6,pc_range_ok,correct,Offset and length within limit check
+db1ca3,pc_check_bounds,correct,Checks entry table fits in buffer
+0b974b,pc_status_text,correct,Maps status values to messages
+b07363,pc_lock_once,correct,Sets global busy flag or fails if taken
+70cd84,pc_parse_hdr,correct,Reads 24-byte header into struct
+5965a4,pc_is_aligned,correct,Power-of-two alignment test matches
+007ec5,pc_check_all,partial,Omits that it forces flag bit 1 (CRC check) when forwarding
+bbf5c3,pc_status_text,correct,Maps error code to message string
+bbe598,pc_hdr_count,correct,Reads 32-bit field at offset 8 (count)
+31cdbf,pc_hash_update,correct,Mixes bytes into two-word state with rotates and multiply
+0427ca,pc_ref_tbl,correct,Pointer plus stored offset matches

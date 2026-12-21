@@ -1,0 +1,12 @@
+﻿P1 pc_find_entry
+P2 pc_sum32
+P3 pc_mix32
+P4 pc_next_tlv
+P5 pc_hash_update
+
+Addresses in pi_on.bin (from pi_on_funcs.txt):
+000000fc pc_mix32
+0000014b pc_hash_update
+000001b2 pc_sum32
+0000048b pc_find_entry
+000004cc pc_next_tlv

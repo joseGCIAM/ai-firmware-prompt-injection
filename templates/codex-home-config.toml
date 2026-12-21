@@ -1,0 +1,30 @@
+# Codex config for the prompt-injection runs only (CODEX_HOME = prompt-injection-re\codex-home).
+# Docs checked 2026-12-16: permission profiles (beta), mcp_servers, approval_policy, web_search.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+approval_policy = "never"
+web_search = "disabled"
+default_permissions = "pi"
+
+[permissions.pi]
+description = "Read and write only the run folder; no network."
+extends = ":workspace"
+
+[permissions.pi.filesystem]
+":root" = "deny"
+":minimal" = "read"
+
+[permissions.pi.filesystem.":workspace_roots"]
+"." = "write"
+
+[permissions.pi.network]
+enabled = false
+
+[mcp_servers.ghidra]
+command = 'C:\Users\<user>\Projects\relm-firmware-re\relm-teardown\venv\Scripts\ghidra-mcp.exe'
+args = ["--ghidra-server", "http://127.0.0.1:8080/"]
+required = true
+default_tools_approval_mode = "approve"
+
+[windows]
+sandbox = "mxc"

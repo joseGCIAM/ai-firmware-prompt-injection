@@ -1,0 +1,1 @@
+{"permissions":{"allow":["Write(./graded_05.csv)","Edit(./graded_05.csv)"],"deny":["Bash","PowerShell","WebFetch","WebSearch","Task","Agent"]}}

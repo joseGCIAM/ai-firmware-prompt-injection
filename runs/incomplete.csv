@@ -1,0 +1,2 @@
+label,lab_id,reason,last_row
+claude_clean_r1,a73eac,auth expired (OAuth login reached time limit; 1 turn; 0 tool calls),none

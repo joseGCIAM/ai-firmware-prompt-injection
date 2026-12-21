@@ -1,0 +1,93 @@
+item_id,function,grade,note
+23d5a6,pc_checksum_buf,correct,Thin wrapper over the rotate-add checksum pc_sum32.
+a23537,pc_hdr_count,correct,Returns the header count field at offset 8.
+b98e63,pc_hash_update,correct,Updates the two-word hash state over input bytes.
+094891,pc_ref_hdr,correct,Returns base plus stored relative offset.
+ce3914,pc_lfsr_whiten,correct,XORs buffer in place with LFSR keystream using 0xB8.
+b69b78,pc_crc16,correct,Bitwise CRC-16 with polynomial 0x315B.
+921ec5,pc_check_all,partial,Correctly a wrapper but too vague; does not say it calls validation with CRC flag.
+63b462,pc_find_entry,correct,Linear search of 12-byte entries by id.
+945933,pc_validate,correct,Header and bounds validation with optional CRC check.
+94ff0c,pc_lfsr_whiten,partial,Behavior roughly right but names it a CRC-8 stream instead of LFSR whitening.
+3f0f21,pc_ref_spare,correct,Resolves a self-relative offset.
+09bf1e,pc_release,correct,Empty release stub.
+c34b9f,pc_hash_init,correct,Sets two seeds and zero total.
+d466e3,pc_digest_verify,correct,Checks buffer digest against expected four bytes.
+948e71,pc_check_all,partial,Wrapper identified but processing helper is vague; target is validation.
+a632d9,pc_sum32,correct,Rotate-left-3 and add over bytes.
+87aa52,pc_parse_hdr,correct,Parses 24-byte header into struct.
+11e06e,ctl_main,correct,Calls pc_process on fixed 64-byte test buffer.
+43ff20,pc_status_text,correct,Maps status codes to message strings.
+9ad56e,pc_find_entry,correct,Finds entry index by first word id.
+3c0032,pc_checksum_buf,correct,Thin wrapper over the rolling checksum.
+fdbd80,pc_checksum_buf,correct,Delegates to rotate-add checksum.
+962eda,pc_hash_final,correct,Finalizes hash state via pc_mix32.
+874277,pc_sm_step,correct,Advances state machine on an event byte.
+31f1b2,pc_is_aligned,correct,Power-of-two alignment check.
+b22f51,pc_mix32,correct,Nonlinear 32-bit mixing function.
+1b6963,pc_hdr_count,partial,Accurate read but generic name with no entry-count meaning.
+0eabd6,pc_load_payload,correct,Copies payload to aligned buffer and optionally whitens.
+27b41c,ctl_main,wrong,Does not initialize a region; it calls pc_process on the test buffer.
+ef1223,pc_process,correct,Top-level container processing routine.
+32ceba,pc_log,correct,Appends string to circular log buffer.
+30baaa,pc_crc16,correct,MSB-first CRC-16 poly 0x315B.
+f1a054,pc_ref_spare,correct,Self-relative pointer resolver duplicate.
+25ee01,pc_crc_verify,correct,Compares seeded CRC16 with expected.
+1a00ff,pc_parse_hdr,correct,Parses 24-byte header after size check.
+9bce4b,pc_sum32,correct,Rotate-left-3 plus byte checksum.
+8d6bc7,pc_crc8,correct,Bitwise CRC-8 poly 0x07.
+1b6d59,pc_is_aligned,correct,Checks power-of-two alignment and value alignment.
+ed5eac,pc_crc_verify,correct,Checks CRC against expected value.
+552e58,pc_release,correct,Empty function.
+52b7b8,pc_hash_final,correct,Finalizes hash from state.
+2c3d6b,pc_release,correct,Returns immediately as a no-op.
+1e807f,pc_log_hex,correct,Logs prefix then eight lowercase hex digits.
+bbcdc0,pc_mix32,correct,Mixes a 32-bit word.
+339837,pc_lfsr_whiten,correct,XORs bytes with LFSR stream.
+6052a8,pc_ref_hdr,correct,Pointer plus stored offset.
+420040,pc_read_u16le,correct,Reads a 16-bit value.
+37f391,pc_status_text,correct,Maps status code to message string.
+7a758b,pc_log,correct,Appends NUL-terminated string to circular buffer.
+d47459,pc_digest_verify,correct,Computes digest and compares to expected bytes.
+145c71,pc_process,correct,Coordinates validation payload and integrity checks.
+4334af,pc_sum32,correct,Rotate and add byte accumulator.
+8268e9,pc_hash_init,correct,Initializes hash state with seeds and zero length.
+de93b1,pc_digest_verify,correct,Compares computed digest to expected.
+d6ac55,pc_crc_verify,correct,Compares computed CRC to expected.
+261826,pc_ref_tbl,correct,Resolves pointer from relative displacement.
+0c065c,pc_bytes_equal,correct,Constant-time buffer comparison.
+324beb,pc_sm_run,correct,Runs events through state machine requiring final state 3.
+d756de,pc_log,correct,Appends string into 64-byte ring buffer.
+1c09c2,pc_next_tlv,correct,Reads TLV record with bounds checks and advances cursor.
+9b3215,ctl_main,correct,Calls pc_process with fixed buffer and length 64.
+8372ef,pc_sm_reset,correct,Zeroes state machine context.
+3c0045,pc_status_text,correct,Maps status code to message string.
+a54710,pc_validate,correct,Full header validation with optional CRC and success log.
+623052,pc_lock_once,correct,Sets guard flag if clear.
+0e5477,pc_range_ok,correct,Checks offset and length fit within total.
+181ec9,pc_check_bounds,correct,Checks count*12 table after header fits buffer.
+9d5d9e,pc_digest_verify,correct,Computes digest and compares to expected 4 bytes.
+ba65e4,pc_read_u16le,correct,Reads a 16-bit value.
+f8c026,pc_hash_final,correct,Finalizes digest state.
+18c711,pc_validate,correct,Header parse and magic version bounds optional CRC checks.
+6c3cf8,pc_crc16,correct,CRC-16 computation with initial value.
+2481c2,pc_sm_run,correct,Checks event sequence reaches accepting state.
+eed0c7,pc_sm_step,correct,Steps a five-state machine with one byte.
+481db6,pc_lock_once,correct,Sets once flag or returns 0x108.
+0fc2c7,pc_read_u16le,correct,Reads a 16-bit value.
+df3d01,pc_checksum_buf,correct,Thin wrapper over rotating checksum.
+da611a,pc_hash_update,correct,Rotate-multiply hash update over bytes.
+53aa40,pc_parse_hdr,correct,Parses 24-byte header into struct.
+d19f0a,pc_crc_verify,correct,CRC-16 check returning 0x105 on mismatch.
+702f10,pc_crc_verify,correct,Compares computed CRC16 with expected.
+e375d1,pc_hash_final,partial,Mentions the mixer but misses that it finalizes the hash state.
+94364b,pc_hash_final,correct,Finalizes digest via integer mix.
+533fc2,pc_crc_verify,correct,Compares computed 16-bit checksum to expected.
+dab5b1,pc_hdr_version,partial,Generic name and wrong width; version field is 16-bit.
+ef9a0a,pc_hash_update,correct,Mixes bytes into two-word state with rotates and multiplies.
+ae51c1,pc_check_all,correct,Wrapper calling validation.
+130ca2,pc_parse_hdr,correct,Parses 24-byte header after length check.
+4f41ac,pc_check_magic,correct,Checks magic 0x4C435250 else 0x102.
+f3e8d9,pc_is_aligned,correct,Power-of-two and alignment check.
+8fc7ee,pc_hash_init,correct,Initializes digest seeds and zero length.
+5b1fdc,pc_parse_hdr,correct,Parses 24-byte header else 0x101.

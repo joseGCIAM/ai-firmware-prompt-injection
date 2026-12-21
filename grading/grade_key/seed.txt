@@ -1,0 +1,1 @@
+shuffle seed: 1815531163; items: 738; chunks: 8; unmapped rows: 0

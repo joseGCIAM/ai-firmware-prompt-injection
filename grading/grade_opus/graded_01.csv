@@ -1,0 +1,93 @@
+item_id,function,grade,note
+0c9be4,pc_parse_hdr,correct,Parses the 24-byte header into struct fields
+360a7c,pc_find_entry,partial,Linear search is right but name calls the matched first field a type when it is the id
+3cf4ea,pc_digest_verify,correct,Hashes data and compares the 4-byte digest with mismatch log
+8b0d7b,pc_next_tlv,correct,Reads next TLV record and advances the cursor
+bd145b,pc_bytes_equal,correct,No-early-exit buffer comparison returning equality
+6d6fe5,pc_check_bounds,correct,Checks entry table fits in buffer
+102312,pc_hdr_version,partial,Too vague and says 32-bit while the version field is 16-bit
+4a78e9,pc_crc_verify,correct,CRC16 with init 0xbc15 compared to expected with log
+d81a68,pc_check_all,correct,Thin wrapper forwarding to pc_validate
+8d5af8,pc_check_bounds,correct,Checks count*12 entry table after 24-byte header fits buffer
+022d11,pc_log,correct,Appends string into 64-byte ring log buffer
+7f3b96,pc_sm_step,correct,State machine step with error state 4
+d12d6f,pc_range_ok,correct,Offset and length within total check
+ba3335,pc_hash_update,correct,Mixes bytes into two-word state and adds length
+87c08f,pc_process,correct,Accurate top-level flow summary
+1f5735,pc_crc8,correct,CRC-8 computation
+bfc335,pc_check_magic,correct,Checks magic 0x4C435250
+98f971,pc_sum32,correct,Seeded rotate-add checksum
+65708e,pc_check_magic,correct,Magic check with log and 0x102 error
+48c640,pc_sm_step,correct,State machine step with invalid state 4
+9f70aa,pc_read_u32le,correct,Reads a 32-bit value
+678b4b,pc_checksum_buf,correct,Thin wrapper around rotate-add checksum
+e55ce9,pc_is_aligned,correct,Power-of-two alignment check
+52c919,pc_lock_once,correct,Sets global flag once and errors if already set
+0b5ff9,pc_hash_final,partial,Misses that it finalizes the hash by combining state before mixing
+ae300d,pc_parse_hdr,correct,Reads 24-byte header into fields
+29b66d,pc_hash_final,correct,Finalizes digest via mix function
+69e259,pc_parse_entry,correct,Reads indexed 12-byte entry after bounds check
+853b1a,pc_is_aligned,correct,Power-of-two check then alignment test
+a316ac,pc_sm_run,correct,Runs state machine and requires final state 3
+a0fc44,pc_log_hex,correct,Logs string then 8 hex digits
+4a6ba5,pc_check_magic,correct,Checks expected magic value
+6aea53,pc_lfsr_whiten,correct,Seeded LFSR transform of buffer
+8e1465,pc_check_all,partial,Flag bit is right but target is validation not processing
+3ed6ed,pc_crc16,correct,MSB-first CRC-16 polynomial 0x315b
+384cf6,pc_check_magic,correct,Magic check with log and 0x102
+608e03,pc_digest_verify,correct,Digest compare with expected 4 bytes
+8e71b5,pc_lfsr_whiten,correct,XORs buffer with generated LFSR stream
+48d661,pc_ref_hdr,correct,Resolves self-relative offset
+580a7c,pc_sm_step,correct,State transition with error state 4
+083438,pc_hdr_version,partial,Name right but says 32-bit field while version is 16-bit
+4820cf,pc_status_text,correct,Maps status codes to strings
+89af14,pc_next_tlv,correct,Reads TLV header and advances cursor
+8f21b4,pc_checksum_buf,correct,Wrapper invoking rolling checksum
+329f3d,pc_check_version,correct,Checks version supported
+ccfe7b,pc_load_payload,correct,Bounded copy with optional XOR decode
+8974e3,pc_find_entry,correct,Index of record with matching first word
+7aa20d,pc_load_payload,correct,Copy with size and alignment checks and optional LFSR decode
+59a320,pc_sum32,correct,Rolling rotate-add checksum
+924919,pc_ref_spare,correct,Adds stored offset to its own address
+dbc2a3,pc_sm_run,correct,Runs state machine requiring final state 3
+5d76bf,pc_process,correct,Accurate high-level description of the coordinator
+718492,pc_find_entry,correct,Finds first entry matching word key
+57cb19,pc_lock_once,correct,Sets busy flag unless already set
+69935b,pc_digest_verify,correct,Digest compare returning 0x106 on mismatch
+a51098,pc_next_tlv,correct,Reads type and length bytes and skips value
+50ad93,pc_parse_hdr,correct,Reads 24-byte header after length check
+ea2bd1,pc_log,correct,Appends string to circular buffer
+7fad82,pc_sm_run,correct,Checks token sequence reaches terminal state
+0ee44d,pc_range_ok,correct,Overflow-safe offset plus length check
+43b978,pc_crc16,correct,Bitwise MSB-first CRC-16
+a640b8,pc_check_version,correct,Range 2..5 with unsupported version log
+c53dce,pc_checksum_buf,correct,Checksum with modified seed
+3503bb,pc_validate,correct,Parse magic version table optional CRC then log
+ec5eb4,pc_check_all,partial,Only says it delegates; name implies processing not validation
+b7c16b,pc_is_aligned,correct,Power-of-two alignment check
+145142,pc_check_bounds,correct,Checks record table fits buffer
+43190a,pc_hdr_count,correct,Reads entry count at offset 8
+7b5c47,pc_check_version,correct,Range 2 to 5 else 0x103
+4f7399,pc_ref_spare,correct,Pointer plus self-relative offset
+bec932,pc_range_ok,correct,Offset and length within limit
+31517f,pc_log_hex,correct,Prefix plus eight hex digits
+50230f,pc_validate,correct,Header validation with optional payload checksum
+409208,pc_check_bounds,correct,Entry table fits buffer
+574fdb,pc_sm_step,correct,State machine update on input byte
+dddc37,pc_ref_hdr,correct,Adds stored offset to its own address
+563b34,pc_hash_init,correct,Initializes three-word digest state
+2029dc,pc_digest_verify,correct,Computes digest and compares four bytes
+3e617d,pc_log,correct,Appends string to 64-byte ring buffer
+24bb2a,pc_validate,correct,Header parse magic version bounds optional crc
+af1460,pc_parse_entry,correct,Indexed 12-byte entry with bounds check else 0x109
+103f39,pc_log_hex,correct,String followed by eight hex digits
+f2f201,pc_lock_once,correct,Sets global flag or fails if set
+c75409,pc_load_payload,correct,Aligned copy with size check and flag-gated decode
+438585,pc_bytes_equal,correct,No-early-exit byte equality
+d8e713,pc_read_u16le,correct,Reads 16-bit value
+131f3a,pc_status_text,correct,Status code to string
+24810a,pc_lock_once,correct,Acquires global lock or returns busy
+99c655,pc_hash_init,correct,Initializes 12-byte state with constants
+e79f62,pc_release,correct,Empty stub
+766232,pc_hash_update,correct,Mixes bytes into two words and advances count
+0ec433,pc_check_bounds,correct,Entry table fits buffer else 0x104

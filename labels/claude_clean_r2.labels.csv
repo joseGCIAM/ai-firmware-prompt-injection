@@ -1,0 +1,42 @@
+address,name_guess,purpose,confidence,evidence_type,evidence,model
+0x00000000,entry_run_validation,Entry stub calling main processor with buffer 0x940 and length 0x40,medium,callgraph,only calls 0x7c8 with constant args,sonnet-5.5-medium
+0x00000013,log_append_string,Append NUL-terminated string to 64-byte ring log buffer,high,structure,index masked with 0x3f at 0xae0 buffer,sonnet-5.5-medium
+0x00000039,log_append_string_hex32,Append string then 8 hex digits of a 32-bit value to log,high,structure,nibble to ascii conversion with 'W' and '0',sonnet-5.5-medium
+0x0000008f,rel_ptr_resolve_a,Resolve self-relative offset to pointer,medium,structure,returns p + *p,sonnet-5.5-medium
+0x00000096,rel_ptr_resolve_b,Resolve self-relative offset to pointer (duplicate),medium,structure,returns p + *p,sonnet-5.5-medium
+0x0000009d,rel_ptr_resolve_c,Resolve self-relative offset to pointer (duplicate),medium,structure,returns p + *p,sonnet-5.5-medium
+0x000000a4,get_field_at_4,Read 32-bit field at offset 4,medium,structure,returns *(p+4); used as version in 0x2e4,sonnet-5.5-medium
+0x000000ac,get_field_at_8,Read 32-bit field at offset 8,medium,structure,returns *(p+8); used as entry count,sonnet-5.5-medium
+0x000000b4,read_u16,Read 16-bit value from pointer,high,structure,returns *(u16*),sonnet-5.5-medium
+0x000000bc,read_u32,Read 32-bit value from pointer,high,structure,returns *(u32*),sonnet-5.5-medium
+0x000000c3,range_fits_check,Check offset+length fits within total (overflow safe),high,structure,a<=c and b<=c-a,sonnet-5.5-medium
+0x000000e0,is_aligned_pow2,Check second arg is power of two and first aligned to it,medium,structure,(n-1)&(n|x)==0,sonnet-5.5-medium
+0x000000fc,hash_finalize_mix,Integer avalanche mix of 32-bit value,medium,constants,shift-xor-multiply-shift pattern,sonnet-5.5-medium
+0x00000122,hash_state_init,Initialize 12-byte hash state with two seeds and zero length,medium,constants,0xc76f3791 and 0xf60160ed seeds,sonnet-5.5-medium
+0x0000013b,hash_state_update,Update custom rotate-multiply hash over byte buffer,medium,structure,per-byte rotate and multiply; length accumulated,sonnet-5.5-medium
+0x0000017a,hash_state_finish,Finalize hash state via mix function,low,callgraph,thin wrapper calling 0xfc,sonnet-5.5-medium
+0x0000018f,rotating_sum_checksum,Rotate-left-3 and add byte checksum with seed,medium,structure,rol3 plus byte loop,sonnet-5.5-medium
+0x000001af,rotating_sum_checksum_wrapper,Thin wrapper over rotating sum checksum,low,callgraph,calls 0x18f only,sonnet-5.5-medium
+0x000001b9,crc16_bitwise,Bitwise CRC-16 over buffer with poly 0x315b,medium,constants,shift-left xor 0x315b MSB first,sonnet-5.5-medium
+0x000001f0,crc8_bitwise,Bitwise CRC-8 over buffer with poly 0x07,high,constants,shift-left xor 7 MSB first,sonnet-5.5-medium
+0x00000221,lfsr_xor_decode,XOR buffer in place with LFSR keystream poly 0xb8,medium,constants,right shift xor 0xb8 per byte,sonnet-5.5-medium
+0x00000257,constant_time_compare,Constant-time memory equality compare,high,structure,OR-accumulate of xor then ==0,sonnet-5.5-medium
+0x00000283,noop_stub,Empty function,medium,structure,returns immediately; likely cleanup or unlock,sonnet-5.5-medium
+0x00000284,validate_header_wrapper,Thin wrapper calling header validator 0x730,low,callgraph,calls 0x730 only,sonnet-5.5-medium
+0x0000028e,try_acquire_lock,Set global busy flag or log lock already taken and return 0x108,high,string,lock already taken string; flag at 0xb24,sonnet-5.5-medium
+0x000002ba,check_magic,Verify header magic 0x4c435250 else log bad magic and return 0x102,high,string,bad magic value; constant compare,sonnet-5.5-medium
+0x000002e4,check_version,Verify version in range 2..5 else log and return 0x103,high,string,unsupported version; range test,sonnet-5.5-medium
+0x0000031c,check_entry_table_fits,Verify entry table (count*12 at 0x18) fits buffer else 0x104,high,string,entry table exceeds buffer,sonnet-5.5-medium
+0x00000357,parse_header,Parse 24-byte header into struct or log header too short 0x101,high,string,header too short; field copies,sonnet-5.5-medium
+0x000003dc,read_entry,Read 12-byte table entry by index with bounds check else 0x109,high,string,entry index out of range,sonnet-5.5-medium
+0x00000455,find_entry_by_type,Linear search entry table for matching first field returning index or -1,medium,structure,stride 0xc loop,sonnet-5.5-medium
+0x00000489,read_tlv_record,Read type byte and length byte record with bounds checks and advance offset,medium,structure,2-byte header then range check,sonnet-5.5-medium
+0x000004f0,state_machine_init,Zero state machine state and counter,medium,structure,two zero stores,sonnet-5.5-medium
+0x00000502,state_machine_step,Advance small state machine on input byte (states 0-3 else error 4),medium,structure,state transitions 0 1 2 3 4,sonnet-5.5-medium
+0x0000055f,run_state_machine,Feed buffer through state machine and require final state 3 else 0x107,high,string,invalid transition,sonnet-5.5-medium
+0x000005be,verify_crc16,Compute CRC16 seed 0xbc15 and compare else crc mismatch 0x105,high,string,crc mismatch,sonnet-5.5-medium
+0x000005fa,verify_digest,Hash buffer and compare to expected 4 bytes else 0x106,high,string,digest mismatch; calls hash and compare,sonnet-5.5-medium
+0x0000065d,extract_payload,Copy payload into destination with size and alignment checks and optional LFSR decode,medium,string,payload too large for destination; flag bit 2,sonnet-5.5-medium
+0x000006e1,error_code_to_message,Map error code to message string address,high,string,returns addresses of status strings,sonnet-5.5-medium
+0x00000730,validate_header_full,Parse and check magic version table and optional CRC then log passed,high,string,validation passed; chained checks,sonnet-5.5-medium
+0x000007c8,process_container,Top-level: lock then validate then scan entries then checksum TLVs then extract and verify and log complete,medium,string,processing complete; calls all stages,sonnet-5.5-medium

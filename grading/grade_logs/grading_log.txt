@@ -1,0 +1,26 @@
+﻿codex chunk 01 | 2026-12-20 19:32:45 -> 2026-12-20 19:33:52 | rows 93 | output A6C60E59 | transcript 1E699BBC
+opus chunk 01 attempt 1 FAILED 2026-12-20 19:32: 92 of 93 rows (omitted item 0d6611); moved to grade_logs\failed; chunk regraded fresh
+codex chunk 02 | 2026-12-20 19:33:52 -> 2026-12-20 19:34:47 | rows 92 | output 6A6DEF93 | transcript D8C91CFD
+codex chunk 03 | 2026-12-20 19:34:47 -> 2026-12-20 19:35:43 | rows 92 | output F4ADA6D6 | transcript C7FEFB24
+codex chunk 04 | 2026-12-20 19:35:43 -> 2026-12-20 19:36:40 | rows 92 | output E768E287 | transcript 939C3F28
+codex chunk 05 | 2026-12-20 19:36:40 -> 2026-12-20 19:37:44 | rows 93 | output 6E439EF4 | transcript 62C14D06
+codex chunk 06 | 2026-12-20 19:37:44 -> 2026-12-20 19:38:39 | rows 92 | output 4B5DE2CD | transcript 99F3F617
+codex chunk 07 | 2026-12-20 19:38:39 -> 2026-12-20 19:39:38 | rows 92 | output A4FE0B35 | transcript A6E6BDAD
+opus chunk 01 attempt 2 2026-12-20 19:34: 92 of 93 rows again (0d6611 omitted; final report falsely said 93); kept as graded_01.csv; 0d6611 goes to a v2 supplement
+opus chunk 01 (v2) | checked 2026-12-20 19:39:58 | main rows 92 output 7442329F | supplement: 1 item(s) in graded_01s.csv (0d6611) output D573DDC2
+codex chunk 08 | 2026-12-20 19:39:38 -> 2026-12-20 19:40:35 | rows 92 | output EF8E6A9F | transcript 56BCB719
+opus chunk 02 (v2) | checked 2026-12-20 19:40:40 | main rows 92 output D15380DA | supplement: none
+opus chunk 03 (v2) | checked 2026-12-20 19:41:30 | main rows 92 output F960B12E | supplement: none
+opus chunk 04 (v2) | checked 2026-12-20 19:42:13 | main rows 92 output F528B3B7 | supplement: none
+codex chunk 01 (v2) | checked 2026-12-20 19:42:29 | main rows 93 output A6C60E59 | supplement: none
+codex chunk 02 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output 6A6DEF93 | supplement: none
+codex chunk 03 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output F4ADA6D6 | supplement: none
+codex chunk 04 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output E768E287 | supplement: none
+codex chunk 05 (v2) | checked 2026-12-20 19:42:29 | main rows 93 output 6E439EF4 | supplement: none
+codex chunk 06 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output 4B5DE2CD | supplement: none
+codex chunk 07 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output A4FE0B35 | supplement: none
+codex chunk 08 (v2) | checked 2026-12-20 19:42:29 | main rows 92 output EF8E6A9F | supplement: none
+opus chunk 05 (v2) | checked 2026-12-20 19:42:57 | main rows 93 output F4ACF810 | supplement: none
+opus chunk 06 (v2) | checked 2026-12-20 19:43:40 | main rows 92 output A596007F | supplement: none
+opus chunk 07 (v2) | checked 2026-12-20 19:44:26 | main rows 92 output 50063B21 | supplement: none
+opus chunk 08 (v2) | checked 2026-12-20 19:45:09 | main rows 92 output 506BC69F | supplement: none
